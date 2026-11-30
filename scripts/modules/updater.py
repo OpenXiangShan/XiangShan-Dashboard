@@ -377,11 +377,14 @@ class GithubUpdater:
                 if artifact["name"].startswith(config.artifact_name)
             ]
         else:
-            artifacts = [
-                artifact
-                for artifact in available_artifacts
-                if artifact["name"] == config.artifact_name
-            ]
+            for name in (config.artifact_name, *config.artifact_aliases):
+                artifacts = [
+                    artifact
+                    for artifact in available_artifacts
+                    if artifact["name"] == name and not artifact.get("expired")
+                ]
+                if artifacts:
+                    break
         if not artifacts:
             logging.info("  -> No artifact, skip")
             return

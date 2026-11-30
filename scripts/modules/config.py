@@ -24,6 +24,7 @@ class UpdateConfig:
     owner: str = "OpenXiangShan"
     compiler: str | None = None
     spec: str | None = None
+    artifact_aliases: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if self.type_ not in ("test", "nightly", "weekly"):
@@ -177,10 +178,11 @@ CONFIGS = (
         "gem5",
         "GEM5",
         "gem5 Weekly Performance Test",
-        "score-custom-spec06",
+        "score-xscc-spec06-1.0c",
         branch=GEM5_BRANCH,
         compiler="xscc",
         spec="spec06",
+        artifact_aliases=("score-custom-spec06",),
     ),
     UpdateConfig(
         "weekly",
@@ -218,11 +220,12 @@ CONFIGS = (
         "gem5",
         "GEM5",
         "gem5 Weekly Performance Test",
-        "score-ideal-custom-spec06",
+        "score-ideal-xscc-spec06-1.0c",
         variant="ideal",
         branch=GEM5_BRANCH,
         compiler="xscc",
         spec="spec06",
+        artifact_aliases=("score-ideal-custom-spec06",),
     ),
     UpdateConfig(
         "weekly",
@@ -262,11 +265,12 @@ CONFIGS = (
         "gem5",
         "GEM5",
         "gem5 Weekly Performance Test",
-        "score-smt-ideal-custom-spec17",
+        "score-smt-ideal-gcc16-spec17-smt-1.0c",
         variant="smt",
         branch=GEM5_BRANCH,
         compiler="gcc",
         spec="spec17",
+        artifact_aliases=("score-smt-ideal-custom-spec17",),
     ),
     UpdateConfig(
         "weekly",
