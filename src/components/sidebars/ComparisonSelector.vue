@@ -41,22 +41,19 @@
         </option>
       </select>
     </div>
-    <button
-      class="paste-btn paste-row"
-      type="button"
-      :title="t('comparisonPasteHint')"
-      @click="paste"
-    >
-      {{ t("comparisonPaste") }}
-    </button>
-    <button
-      v-if="showSwap"
-      class="comparison-swap-btn"
-      type="button"
-      @click="onSwap"
-    >
-      {{ t("comparisonSwapSources") }}
-    </button>
+    <div class="comparison-actions" :class="{ 'with-swap': showSwap }">
+      <button
+        class="paste-btn"
+        type="button"
+        :title="t('comparisonPasteHint')"
+        @click="paste"
+      >
+        {{ t("comparisonPaste") }}
+      </button>
+      <button v-if="showSwap" class="paste-btn" type="button" @click="onSwap">
+        {{ t("comparisonSwapSources") }}
+      </button>
+    </div>
   </section>
 </template>
 
@@ -102,3 +99,19 @@ async function paste() {
   }
 }
 </script>
+
+<style scoped>
+.comparison-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.comparison-actions.with-swap {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.comparison-actions button {
+  overflow-wrap: anywhere;
+}
+</style>

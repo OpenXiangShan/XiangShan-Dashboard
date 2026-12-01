@@ -285,22 +285,17 @@ h1 {
   margin-top: 10px;
 }
 
-.panel-sidebar .paste-btn,
-.comparison-swap-btn {
+.panel-sidebar .paste-btn {
   border: 1px solid #b8cdfb;
   border-radius: var(--radius-compact);
   background: #eef4ff;
   color: var(--accent);
   cursor: pointer;
   font-weight: 800;
-}
-
-.panel-sidebar .paste-btn {
   padding: 9px 10px;
 }
 
-.panel-sidebar .paste-btn:not(:disabled):hover,
-.comparison-swap-btn:not(:disabled):hover {
+.panel-sidebar .paste-btn:not(:disabled):hover {
   background: #e2edff;
   border-color: #91b4fb;
 }
@@ -325,12 +320,6 @@ h1 {
 .comparison-workspace > .comparison-layout {
   min-height: 0;
   height: 100%;
-}
-
-.comparison-swap-btn {
-  width: 100%;
-  margin-top: 10px;
-  padding: 10px 12px;
 }
 
 .muted {

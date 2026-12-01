@@ -132,6 +132,11 @@
             @run-change="onComparisonRunChange(source.id, $event)"
             @paste-error="onComparisonPasteError(source.id, $event)"
           />
+          <ComparisonSettings
+            v-model="comparisonMode"
+            v-model:sort="comparisonSort"
+            :t="t"
+          />
           <Exporter
             :t="t"
             :disabled="comparisonBenchmarkCount === 0"
@@ -144,6 +149,8 @@
           :sources="comparisonSources"
           :coverage="selectedComparisonCoverage"
           :spec-version="comparisonSpecVersion"
+          :mode="comparisonMode"
+          :sort="comparisonSort"
         />
       </div>
     </main>
@@ -157,6 +164,7 @@ import DashboardHero from "./components/DashboardHero.vue";
 import RangeSelector from "./components/sidebars/RangeSelector.vue";
 import BenchmarkSelector from "./components/sidebars/BenchmarkSelector.vue";
 import ComparisonSelector from "./components/sidebars/ComparisonSelector.vue";
+import ComparisonSettings from "./components/sidebars/ComparisonSettings.vue";
 import CoverageSelector from "./components/sidebars/CoverageSelector.vue";
 import Exporter from "./components/sidebars/Exporter.vue";
 import MetricChartPanel from "./components/panels/MetricChartPanel.vue";
@@ -201,6 +209,8 @@ import type {
   ClipboardMetadata,
   ComparisonCoverage,
   ComparisonDataset,
+  ComparisonMode,
+  ComparisonSort,
   ComparisonSource,
 } from "./types/comparison";
 const dayMs = 24 * 60 * 60 * 1000;
@@ -291,6 +301,8 @@ const loadingProgress = ref<{ completed: number; total: number } | null>(null);
 
 const geomeanMissing = ref<Record<number, Record<string, string[]>>>({});
 
+const comparisonMode = ref<ComparisonMode>("table");
+const comparisonSort = ref<ComparisonSort>("name");
 const comparisonSources = ref<ComparisonSource[]>([
   {
     id: "a",

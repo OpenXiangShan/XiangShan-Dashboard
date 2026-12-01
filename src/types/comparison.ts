@@ -3,6 +3,8 @@ import type { SpecVersion } from "../config/spec";
 import type { ChartConfig } from "../config/tabs";
 
 export type ComparisonSourceId = "a" | "b";
+export type ComparisonMode = "table" | "bar";
+export type ComparisonSort = "name" | "diff";
 
 export interface ComparisonCoverage {
   id: string;
