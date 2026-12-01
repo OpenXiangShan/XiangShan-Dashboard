@@ -383,7 +383,13 @@ const comparisonBenchmarkCount = computed(() => {
     ).length;
   const intCount = countGroup("int");
   const fpCount = countGroup("fp");
-  return intCount + fpCount + Number(intCount > 0) + Number(fpCount > 0);
+  return (
+    intCount +
+    fpCount +
+    Number(intCount > 0) +
+    Number(fpCount > 0) +
+    Number(intCount + fpCount > 0)
+  );
 });
 
 function comparisonDatasetId(

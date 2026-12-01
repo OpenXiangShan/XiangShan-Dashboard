@@ -20,59 +20,74 @@
           class="chart-groups"
           :style="{ '--zero-position': `${barScale.zero}%` }"
         >
-          <section
-            v-for="{ category, rows } in barGroups"
-            :key="category"
-            :aria-label="category"
-          >
-            <div class="chart-row chart-header">
-              <span>
-                {{ t("comparisonBenchmark")
-                }}<span class="benchmark-category">({{ category }})</span>
-              </span>
-              <span class="chart-axis" aria-hidden="true">
-                <span
-                  v-for="tick in barScale.ticks"
-                  :key="tick.position"
-                  class="chart-tick"
-                  :style="{ left: `${tick.position}%` }"
-                >
-                  <span>{{ tick.label }}</span>
+          <div v-for="column in columns" :key="column.category">
+            <section
+              v-for="{ id, rows } in column.sections"
+              :key="id"
+              class="comparison-section"
+              :aria-label="id === 'geomean' ? t('geomean') : id"
+            >
+              <div class="chart-row chart-header">
+                <span v-if="id === 'geomean'">{{ t("geomean") }}</span>
+                <span v-else>
+                  {{ t("comparisonBenchmark")
+                  }}<span class="benchmark-category">({{ id }})</span>
                 </span>
-              </span>
-              <span class="chart-value">{{ t("comparisonDiffPct") }}</span>
-            </div>
-            <ul class="chart-rows" role="list">
-              <li
-                v-for="row in rows"
-                :key="row.name"
-                class="chart-row"
-                :class="{ 'chart-geomean': row.name === 'GEOMEAN' }"
-              >
-                <span class="chart-benchmark">{{ row.name }}</span>
-                <span class="chart-track" aria-hidden="true">
+                <span class="chart-axis" aria-hidden="true">
                   <span
-                    v-if="row.diffPct !== null && row.diffPct !== 0"
-                    class="chart-bar"
-                    :class="{ 'chart-bar-negative': row.diffPct < 0 }"
-                    :style="{ width: barWidth(row.diffPct) }"
-                  ></span>
+                    v-for="tick in barScale.ticks"
+                    :key="tick.position"
+                    class="chart-tick"
+                    :style="{ left: `${tick.position}%` }"
+                  >
+                    <span>{{ tick.label }}</span>
+                  </span>
                 </span>
-                <span class="chart-value">{{ formatPct(row.diffPct) }}</span>
-              </li>
-            </ul>
-          </section>
+                <span class="chart-value">{{ t("comparisonDiffPct") }}</span>
+              </div>
+              <ul class="chart-rows" role="list">
+                <li
+                  v-for="row in rows"
+                  :key="row.name"
+                  class="chart-row"
+                  :class="{ 'chart-geomean': id === 'geomean' }"
+                >
+                  <span class="chart-benchmark">{{ row.name }}</span>
+                  <span class="chart-track" aria-hidden="true">
+                    <span
+                      v-if="row.diffPct && Number.isFinite(row.diffPct)"
+                      class="chart-bar"
+                      :class="{ 'chart-bar-negative': row.diffPct < 0 }"
+                      :style="{ width: barWidth(row.diffPct) }"
+                    ></span>
+                  </span>
+                  <span class="chart-value">{{
+                    formatPct(finiteDiffPct(row.diffPct))
+                  }}</span>
+                </li>
+              </ul>
+            </section>
+          </div>
         </div>
       </div>
       <div v-else class="comparison-tables">
-        <div v-for="group in benchmarkGroups" :key="group" class="table-group">
+        <div
+          v-for="column in columns"
+          :key="column.category"
+          class="table-group"
+        >
           <div class="table-wrap">
-            <table>
+            <table
+              v-for="{ id, rows } in column.sections"
+              :key="id"
+              class="comparison-section"
+            >
               <thead>
                 <tr>
-                  <th>
+                  <th v-if="id === 'geomean'">{{ t("geomean") }}</th>
+                  <th v-else>
                     {{ t("comparisonBenchmark")
-                    }}<span class="benchmark-category">({{ group }})</span>
+                    }}<span class="benchmark-category">({{ id }})</span>
                   </th>
                   <th>{{ t("comparisonSourceA") }}</th>
                   <th>{{ t("comparisonSourceB") }}</th>
@@ -82,15 +97,15 @@
               </thead>
               <tbody>
                 <tr
-                  v-for="row in rowsByClass[group]"
+                  v-for="row in rows"
                   :key="row.name"
-                  :class="{ 'geomean-row': row.name.startsWith('GEOMEAN') }"
+                  :class="{ 'geomean-row': id === 'geomean' }"
                 >
                   <td>{{ row.name }}</td>
-                  <td>{{ format(row.a, row.name.startsWith("GEOMEAN")) }}</td>
-                  <td>{{ format(row.b, row.name.startsWith("GEOMEAN")) }}</td>
+                  <td>{{ format(row.a, id === "geomean") }}</td>
+                  <td>{{ format(row.b, id === "geomean") }}</td>
                   <td :style="conditionalStyle(row.diff, maxAbsDiff)">
-                    {{ format(row.diff, row.name.startsWith("GEOMEAN")) }}
+                    {{ format(row.diff, id === "geomean") }}
                   </td>
                   <td :style="conditionalStyle(row.diffPct, maxAbsDiffPct)">
                     {{ formatPct(row.diffPct) }}
@@ -108,7 +123,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { toPng } from "html-to-image";
-import { SPEC_BENCHMARK_GROUPS } from "../../config/spec";
+import { getSpecGeomeanName, SPEC_BENCHMARK_GROUPS } from "../../config/spec";
 import type { SpecCategory, SpecVersion } from "../../config/spec";
 import {
   formatDate,
@@ -134,6 +149,11 @@ interface ComparisonRow {
   diffPct: number | null;
 }
 
+interface ComparisonSection {
+  id: SpecCategory | "geomean";
+  rows: ComparisonRow[];
+}
+
 const props = defineProps<{
   t: (key: string) => string;
   sources: ComparisonSource[];
@@ -149,31 +169,39 @@ const sources = computed(() => props.sources);
 const sourceAName = computed(() => sourceName(sources.value[0]));
 const sourceBName = computed(() => sourceName(sources.value[1]));
 const benchmarkGroups: readonly SpecCategory[] = ["int", "fp"];
-const rowsByClass = computed<Record<SpecCategory, ComparisonRow[]>>(() => ({
-  int: buildRows("int"),
-  fp: buildRows("fp"),
-}));
-const allRows = computed(() => [
-  ...rowsByClass.value.int,
-  ...rowsByClass.value.fp,
-]);
-const benchmarkCount = computed(
-  () => allRows.value.filter((row) => !row.name.startsWith("GEOMEAN")).length,
+const benchmarkSections = computed(() =>
+  benchmarkGroups.map((id) => ({ id, rows: buildRows(id) })),
 );
+const benchmarkRows = computed(() =>
+  benchmarkSections.value.flatMap(({ rows }) => rows),
+);
+const benchmarkCount = computed(() => benchmarkRows.value.length);
+const geomeanRows = computed(() => [
+  ...benchmarkSections.value.map(({ id, rows }) =>
+    makeGeomeanRow(getSpecGeomeanName(props.specVersion, id), rows),
+  ),
+  makeGeomeanRow("GEOMEAN", benchmarkRows.value),
+]);
+const allRows = computed(() => [
+  ...benchmarkRows.value,
+  ...geomeanRows.value,
+]);
+const columns = computed(() => {
+  const [int, fp] = benchmarkSections.value;
+  const shorterCategory = int.rows.length <= fp.rows.length ? int.id : fp.id;
+  return benchmarkSections.value.map(({ id, rows }) => {
+    const sections: ComparisonSection[] = [{ id, rows: sortBenchmarks(rows) }];
+    if (id === shorterCategory) {
+      sections.push({ id: "geomean", rows: geomeanRows.value });
+    }
+    return { category: id, sections };
+  });
+});
 const maxAbsDiff = computed(() => maxAbsolute(allRows.value, "diff"));
 const maxAbsDiffPct = computed(() => maxAbsolute(allRows.value, "diffPct"));
-const barGroups = computed(() =>
-  benchmarkGroups.map((category) => ({
-    category,
-    rows: rowsByClass.value[category].map(({ name, diffPct }) => ({
-      name,
-      diffPct: finiteDiffPct(diffPct),
-    })),
-  })),
-);
 const barScale = computed(() => {
-  const values = barGroups.value.flatMap(({ rows }) =>
-    rows.map(({ diffPct }) => diffPct ?? 0),
+  const values = allRows.value.map(
+    ({ diffPct }) => finiteDiffPct(diffPct) ?? 0,
   );
   const min = Math.min(0, ...values);
   const max = Math.max(0, ...values);
@@ -276,23 +304,32 @@ function buildRows(category: SpecCategory): ComparisonRow[] {
   const b = sources.value[1]?.payload || {};
   const names = SPEC_BENCHMARK_GROUPS[props.specVersion][category].benchmarks;
 
-  const rows = names.map((name) =>
+  return names.map((name) =>
     makeRow(name, metric(a[name]), metric(b[name])),
   );
-  const aGeo = geometricMean(rows.map((row) => row.a));
-  const bGeo = geometricMean(rows.map((row) => row.b));
+}
 
+function sortBenchmarks(rows: ComparisonRow[]): ComparisonRow[] {
+  const sorted = [...rows];
   if (props.sort === "diff") {
-    rows.sort((a, b) => {
+    sorted.sort((a, b) => {
       const aDiff = finiteDiffPct(a.diffPct) ?? -Infinity;
       const bDiff = finiteDiffPct(b.diffPct) ?? -Infinity;
       return aDiff === bDiff ? 0 : bDiff - aDiff;
     });
   } else {
-    rows.sort((a, b) => a.name.localeCompare(b.name));
+    sorted.sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  return [makeRow("GEOMEAN", aGeo, bGeo), ...rows];
+  return sorted;
+}
+
+function makeGeomeanRow(name: string, rows: ComparisonRow[]): ComparisonRow {
+  return makeRow(
+    name,
+    geometricMean(rows.map((row) => row.a)),
+    geometricMean(rows.map((row) => row.b)),
+  );
 }
 
 function finiteDiffPct(value: number | null): number | null {
@@ -466,6 +503,7 @@ defineExpose({ exportPng });
 
 <style scoped>
 .comparison-layout {
+  --comparison-cell-padding-block: 6px;
   display: flex;
   min-height: 0;
   flex: 1;
@@ -475,6 +513,13 @@ defineExpose({ exportPng });
 .comparison-charts {
   min-height: 0;
   margin: 0 18px 18px;
+}
+.comparison-section {
+  font-size: 13px;
+  line-height: normal;
+}
+.comparison-section + .comparison-section {
+  margin-top: calc(1lh + 2 * var(--comparison-cell-padding-block) + 1px);
 }
 .comparison-tables {
   display: grid;
@@ -574,9 +619,6 @@ defineExpose({ exportPng });
   border-radius: 3px 0 0 3px;
   background: #d45b62;
 }
-.chart-geomean {
-  background: #f2f6ff;
-}
 .comparison-warnings {
   margin: -4px 0 12px;
   padding: 9px 12px;
@@ -597,23 +639,24 @@ defineExpose({ exportPng });
 }
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 table,
 .chart-row {
-  font-size: 13px;
   font-weight: 600;
 }
 th,
 td,
 .chart-row > :first-child,
 .chart-value {
-  padding: 6px 10px;
+  padding: var(--comparison-cell-padding-block) 10px;
   white-space: nowrap;
 }
 th,
 td,
 .chart-row {
+  line-height: 1lh;
   border-bottom: 1px solid #edf0f5;
 }
 th,
