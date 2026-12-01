@@ -1,7 +1,23 @@
 <template>
   <div id="app-root">
-    <header class="topbar">
-      <div class="brand">
+    <DashboardHero
+      :tabs="tabs"
+      :selected-tab-id="selectedTabId"
+      :t="t"
+      :version="appVersion"
+      :commit-hash="commitHash"
+      :build-timestamp="buildTimestamp"
+      :run-count="filteredRuns.length"
+      :benchmark-count="
+        activeTab.kind === 'comparison'
+          ? comparisonBenchmarkCount
+          : selectedBenchmarks.length
+      "
+      :show-badges="activeTab.kind === 'chart'"
+      :show-benchmark-badge="activeTab.kind === 'comparison'"
+      @tab-change="onTabChange"
+    >
+      <template #brand>
         <img class="brand-mark" src="./assets/logo.svg" alt="" />
         <div>
           <h1>XiangShan Dashboard</h1>
@@ -39,25 +55,8 @@
             </a>
           </div>
         </div>
-      </div>
-      <DashboardHero
-        :tabs="tabs"
-        :selected-tab-id="selectedTabId"
-        :t="t"
-        :version="appVersion"
-        :commit-hash="commitHash"
-        :build-timestamp="buildTimestamp"
-        :run-count="filteredRuns.length"
-        :benchmark-count="
-          activeTab.kind === 'comparison'
-            ? comparisonBenchmarkCount
-            : selectedBenchmarks.length
-        "
-        :show-badges="activeTab.kind === 'chart'"
-        :show-benchmark-badge="activeTab.kind === 'comparison'"
-        @tab-change="onTabChange"
-      />
-    </header>
+      </template>
+    </DashboardHero>
 
     <main class="content">
       <div v-if="activeTab.kind === 'chart'" class="tab-workspace">

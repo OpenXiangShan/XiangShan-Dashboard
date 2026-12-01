@@ -1,12 +1,33 @@
 <template>
-  <div ref="exportRoot" class="comparison-layout">
+  <div
+    ref="exportRoot"
+    class="comparison-layout"
+    :class="{ 'comparison-stacked': isNarrow }"
+  >
     <section class="panel-surface panel-shell">
       <div class="panel-header">
-        <h2 class="panel-title">
-          {{ t("comparisonTitle").replace("{0}", specVersion) }}({{ coverage }})
-          <span class="panel-subtitle"
-            >{{ sourceAName }} <strong>vs</strong> {{ sourceBName }}</span
-          >
+        <h2 class="panel-title comparison-title">
+          <span class="title-part">
+            {{ t("comparisonTitle").replace("{0}", specVersion) }}({{
+              coverage
+            }})
+          </span>{{ " " }}
+          <span class="panel-subtitle title-part">
+            <span class="title-part">
+              <span class="title-part">
+                <template v-for="(part, index) in sourceALabel" :key="index">
+                  <template v-if="index">{{ " · " }}</template>
+                  <span class="title-part">{{ part }}</span>
+                </template>
+              </span>{{ " " }}<strong>vs</strong>
+            </span>{{ " " }}
+            <span class="title-part">
+              <template v-for="(part, index) in sourceBLabel" :key="index">
+                <template v-if="index">{{ " · " }}</template>
+                <span class="title-part">{{ part }}</span>
+              </template>
+            </span>
+          </span>
         </h2>
       </div>
       <div v-if="warnings.length" class="comparison-warnings">
@@ -121,9 +142,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onScopeDispose, ref } from "vue";
 import { toPng } from "html-to-image";
-import { getSpecGeomeanName, SPEC_BENCHMARK_GROUPS } from "../../config/spec";
+import { SPEC_BENCHMARK_GROUPS } from "../../config/spec";
 import type { SpecCategory, SpecVersion } from "../../config/spec";
 import {
   formatDate,
@@ -164,10 +185,21 @@ const props = defineProps<{
 }>();
 
 const exportRoot = ref<HTMLElement | null>(null);
+const narrowViewport = window.matchMedia("(max-width: 1360px)");
+const isNarrow = ref(narrowViewport.matches);
+
+function onViewportChange(event: MediaQueryListEvent) {
+  isNarrow.value = event.matches;
+}
+
+narrowViewport.addEventListener("change", onViewportChange);
+onScopeDispose(() => {
+  narrowViewport.removeEventListener("change", onViewportChange);
+});
 
 const sources = computed(() => props.sources);
-const sourceAName = computed(() => sourceName(sources.value[0]));
-const sourceBName = computed(() => sourceName(sources.value[1]));
+const sourceALabel = computed(() => sourceLabelParts(sources.value[0]));
+const sourceBLabel = computed(() => sourceLabelParts(sources.value[1]));
 const benchmarkGroups: readonly SpecCategory[] = ["int", "fp"];
 const benchmarkSections = computed(() =>
   benchmarkGroups.map((id) => ({ id, rows: buildRows(id) })),
@@ -177,25 +209,29 @@ const benchmarkRows = computed(() =>
 );
 const benchmarkCount = computed(() => benchmarkRows.value.length);
 const geomeanRows = computed(() => [
-  ...benchmarkSections.value.map(({ id, rows }) =>
-    makeGeomeanRow(getSpecGeomeanName(props.specVersion, id), rows),
-  ),
-  makeGeomeanRow("GEOMEAN", benchmarkRows.value),
+  ...benchmarkSections.value.map(({ id, rows }) => makeGeomeanRow(id, rows)),
+  makeGeomeanRow("suite", benchmarkRows.value),
 ]);
 const allRows = computed(() => [
   ...benchmarkRows.value,
   ...geomeanRows.value,
 ]);
 const columns = computed(() => {
-  const [int, fp] = benchmarkSections.value;
+  const benchmarkContent = benchmarkSections.value.map(({ id, rows }) => ({
+    id,
+    rows: sortBenchmarks(rows),
+  }));
+  const summary: ComparisonSection = { id: "geomean", rows: geomeanRows.value };
+  if (isNarrow.value) {
+    return [{ category: "stacked", sections: [...benchmarkContent, summary] }];
+  }
+
+  const [int, fp] = benchmarkContent;
   const shorterCategory = int.rows.length <= fp.rows.length ? int.id : fp.id;
-  return benchmarkSections.value.map(({ id, rows }) => {
-    const sections: ComparisonSection[] = [{ id, rows: sortBenchmarks(rows) }];
-    if (id === shorterCategory) {
-      sections.push({ id: "geomean", rows: geomeanRows.value });
-    }
-    return { category: id, sections };
-  });
+  return benchmarkContent.map((section) => ({
+    category: section.id,
+    sections: section.id === shorterCategory ? [section, summary] : [section],
+  }));
 });
 const maxAbsDiff = computed(() => maxAbsolute(allRows.value, "diff"));
 const maxAbsDiffPct = computed(() => maxAbsolute(allRows.value, "diffPct"));
@@ -368,17 +404,26 @@ function metric(entry: ReportPayload[string] | undefined): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
-function sourceName(source?: ComparisonSource) {
-  if (!source) return "";
+function sourceLabelParts(source?: ComparisonSource): string[] {
+  if (!source) return [];
   if (source.runId === "custom") {
+    const label = props.t("comparisonClipboard");
     return source.clipboard?.commit && source.clipboard.date
-      ? `${props.t("comparisonClipboard")} · ${source.clipboard.commit} · ${source.clipboard.date}`
-      : props.t("comparisonClipboard");
+      ? [label, source.clipboard.commit, source.clipboard.date]
+      : [label];
   }
   const run = source.runs.find((item) => item.runId === source.runId);
   return run && source.dataset
-    ? `${formatPathLabel(source.dataset.branch)} · ${formatSubsetLabel(source.dataset.subset, true)} · ${formatDate(run.dateMs)} · ${run.hash.slice(0, 8)} · ${run.runId}`
-    : source.label;
+    ? [
+        formatPathLabel(source.dataset.branch),
+        formatSubsetLabel(source.dataset.subset, true),
+        formatDate(run.dateMs),
+        run.hash.slice(0, 8),
+        run.runId,
+      ]
+        .flatMap((part) => part.split(" · "))
+        .filter(Boolean)
+    : [source.label];
 }
 
 function sourceCoverage(source?: ComparisonSource): string | undefined {
@@ -505,9 +550,22 @@ defineExpose({ exportPng });
 .comparison-layout {
   --comparison-cell-padding-block: 6px;
   display: flex;
+  min-width: 0;
   min-height: 0;
   flex: 1;
   height: 100%;
+}
+.comparison-title {
+  width: 100%;
+  min-width: 0;
+}
+.comparison-title .title-part {
+  display: inline-block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+.comparison-title .panel-subtitle {
+  margin-left: 0;
 }
 .comparison-tables,
 .comparison-charts {
@@ -523,7 +581,7 @@ defineExpose({ exportPng });
 }
 .comparison-tables {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   flex: 1;
   height: 0;
@@ -538,6 +596,7 @@ defineExpose({ exportPng });
 .comparison-charts {
   flex: 1 1 auto;
   overflow: auto;
+  container-type: inline-size;
 }
 .chart-groups {
   display: grid;
@@ -636,6 +695,7 @@ defineExpose({ exportPng });
   overflow: auto;
   flex: 1;
   min-height: 0;
+  container: comparison-table / inline-size;
 }
 table {
   width: 100%;
@@ -701,9 +761,54 @@ td:first-child,
   font-weight: 700;
   min-height: 280px;
 }
-@media (max-width: 960px) {
-  .comparison-tables {
-    grid-template-columns: 1fr;
+.comparison-stacked .comparison-tables,
+.comparison-stacked .chart-groups {
+  grid-template-columns: minmax(0, 1fr);
+}
+.comparison-stacked .chart-groups {
+  min-width: 0;
+}
+@container comparison-table (max-width: 32rem) {
+  th,
+  td {
+    padding-inline: 6px;
+  }
+  th,
+  td:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@container comparison-table (max-width: 23rem) {
+  th,
+  td {
+    padding-inline: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@container (max-width: 21rem) {
+  .comparison-stacked .chart-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 8px;
+  }
+  .comparison-stacked .chart-row > :first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .comparison-stacked .chart-axis,
+  .comparison-stacked .chart-track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    min-height: 18px;
+    margin-inline: 24px;
+  }
+  .comparison-stacked .chart-axis {
+    min-height: 27px;
+  }
+  .comparison-stacked .chart-value {
+    grid-row: 1;
+    grid-column: 2;
   }
 }
 </style>

@@ -51,7 +51,7 @@ body {
   background: var(--panel);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow);
-  padding: 16px 32px;
+  padding: 16px clamp(12px, 3vw, 32px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -59,15 +59,6 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
-}
-
-.topbar .hero {
-  flex: 1;
-  min-width: 0;
-  box-shadow: none;
-  border: 0;
-  padding: 0;
-  background: transparent;
 }
 
 .brand {
@@ -333,6 +324,10 @@ h1 {
   gap: 8px;
 }
 
+.topbar-stacked .link-row {
+  flex-wrap: wrap;
+}
+
 .link-row a {
   color: var(--text);
   text-decoration: none;
@@ -371,12 +366,6 @@ h1 {
 }
 
 @media (orientation: portrait) {
-  .topbar {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 16px 20px;
-  }
-
   html,
   body,
   #app {
@@ -407,8 +396,7 @@ h1 {
     flex: none;
   }
 
-  .tab-workspace,
-  .comparison-workspace {
+  .tab-workspace {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
     height: auto;
@@ -416,21 +404,49 @@ h1 {
     flex: none;
   }
 
-  .tab-workspace > .panel-sidebar,
-  .comparison-workspace > .panel-sidebar {
+  .tab-workspace > .panel-sidebar {
     height: auto;
     max-height: none;
     overflow-y: visible;
   }
 
-  .tab-workspace > .panel-shell,
+  .tab-workspace > .panel-shell {
+    height: auto;
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 900px) {
+  #app-root:has(.comparison-workspace) {
+    overflow-y: auto;
+  }
+
+  .content:has(> .comparison-workspace) {
+    flex: none;
+    overflow: visible;
+    padding-inline: clamp(12px, 4vw, 32px);
+  }
+
+  .content > .comparison-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    height: auto;
+    flex: none;
+  }
+
+  .comparison-workspace > .panel-sidebar {
+    height: auto;
+    overflow-y: visible;
+  }
+
   .comparison-workspace > .comparison-layout {
     height: auto;
     min-height: 380px;
   }
 
-  .comparison-workspace .comparison-tables {
+  .comparison-workspace :is(.comparison-tables, .comparison-charts) {
     height: auto;
     flex: none;
+    margin-inline: clamp(6px, 1.75vw, 18px);
   }
 }
