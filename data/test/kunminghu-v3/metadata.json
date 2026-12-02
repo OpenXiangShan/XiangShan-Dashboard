@@ -1,4 +1,29 @@
 {
+  "46847829237": {
+    "hash": "fbd072c3a6821cdab2ec6047fbb02da5e5c248c9",
+    "title": "refactor(mmu): parameterize L2TLB PtwWidth and unify MPT client source IDs (#7107)",
+    "date": 1796202443
+  },
+  "46799688744": {
+    "hash": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+    "title": "fix(ras): refine misprediction attribution and RAS performance counters (#6581)",
+    "date": 1796180593
+  },
+  "46797288129": {
+    "hash": "fa1b3e7cf4eaa62f38f003ca67e20de9e805843d",
+    "title": "fix(rename): avoid stalls on unused free lists (#7088)",
+    "date": 1796179445
+  },
+  "46791082207": {
+    "hash": "fac01d39e286b91c079505d580ba5f0189e2bdf3",
+    "title": "feat(rob): allow software prefetches in high-density ROB compression",
+    "date": 1796176531
+  },
+  "46787440461": {
+    "hash": "d2ac6113ad8d6ea4846f0ef21ff506a4434a1fd7",
+    "title": "fix(Bpu): check the return blame only when the RAS is enabled (#7081)",
+    "date": 1796174881
+  },
   "46704086110": {
     "hash": "0485f906d9441563db81a77dd4cfcefdedcd3636",
     "title": "fix(Bitmap): fix SRAM clock gating for cache refill (#7004)",
