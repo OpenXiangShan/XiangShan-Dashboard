@@ -1,4 +1,24 @@
 {
+  "46704086110": {
+    "hash": "0485f906d9441563db81a77dd4cfcefdedcd3636",
+    "title": "fix(Bitmap): fix SRAM clock gating for cache refill (#7004)",
+    "date": 1796146267
+  },
+  "46598508784": {
+    "hash": "b8b4cd8c0607b45eb19efc37717333171402058e",
+    "title": "fix(bpu): restore WriteBuffer hit updates to PLRU (#6997)",
+    "date": 1796110047
+  },
+  "46597662144": {
+    "hash": "79315cf0b846311f58717c48fa5284aa1a6b1dfb",
+    "title": "fix(utage): keep dirty bit when shadow buffer hit aliases enq slot (#6960)",
+    "date": 1796109674
+  },
+  "46597050799": {
+    "hash": "4aa7702961ad2314f22034e731bd49d05717c7eb",
+    "title": "feat(Tage): read bypass (#6843)",
+    "date": 1796109399
+  },
   "46377090709": {
     "hash": "0a43375a7df2b73f942d6a2de30d8c09d4fb297e",
     "title": "feat(ittage):  re-read during training (#6892)",
