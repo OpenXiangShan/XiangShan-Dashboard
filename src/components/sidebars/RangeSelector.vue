@@ -29,6 +29,30 @@
         </option>
       </select>
     </div>
+    <div v-if="tab.supportsMetricSelector && metricGroups.length" class="row">
+      <label>{{ t("metric") }}</label>
+      <select
+        class="control-input"
+        :value="selectedMetric"
+        @change="
+          $emit('metricChange', ($event.target as HTMLSelectElement).value)
+        "
+      >
+        <optgroup
+          v-for="group in metricGroups"
+          :key="group.id"
+          :label="t(group.titleKey)"
+        >
+          <option
+            v-for="metric in group.metrics"
+            :key="metric.key"
+            :value="metric.key"
+          >
+            {{ metric.label }}
+          </option>
+        </optgroup>
+      </select>
+    </div>
     <div class="row">
       <label>{{ t("startDate") }}</label>
       <input
@@ -81,7 +105,7 @@
       </button>
       <button
         class="sidebar-btn"
-        v-if="tab.id === 'score-weekly'"
+        v-if="tab.id === 'score-weekly' || tab.id === 'trace-perf'"
         :class="{ active: activeQuickPreset === 'last3Months' }"
         type="button"
         @click="$emit('setQuickPreset', 'last3Months')"
@@ -109,25 +133,44 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { formatPathLabel, formatSubsetLabel } from "../../services/dataService";
 import type { QuickRangePreset } from "../../composables/useDashboardSettings";
-import { ChartConfig } from "../../config/tabs";
+import type { ChartConfig } from "../../config/tabs";
+import {
+  TRACE_METRIC_GROUPS,
+  TRACE_METRICS,
+  type TraceMetricKey,
+} from "../../config/traceMetrics";
 
-defineProps<{
+const props = defineProps<{
   t: (key: string) => string;
   tab: ChartConfig;
   subsets: readonly string[];
   branches: string[];
   selectedBranch: string;
   selectedSubset: string;
+  selectedMetric?: TraceMetricKey;
+  availableMetrics?: readonly TraceMetricKey[];
   startDateStr: string;
   endDateStr: string;
   activeQuickPreset: QuickRangePreset | null;
 }>();
 
+const metricGroups = computed(() => {
+  const available = new Set(props.availableMetrics || []);
+  return TRACE_METRIC_GROUPS.map((group) => ({
+    ...group,
+    metrics: TRACE_METRICS.filter(
+      (item) => item.group === group.id && available.has(item.key),
+    ),
+  })).filter((group) => group.metrics.length > 0);
+});
+
 defineEmits<{
   (e: "branchChange", value: string): void;
   (e: "subsetChange", value: string): void;
+  (e: "metricChange", value: string): void;
   (e: "startDateChange", value: string): void;
   (e: "endDateChange", value: string): void;
   (e: "setQuickPreset", preset: QuickRangePreset): void;
@@ -145,6 +188,7 @@ defineEmits<{
 .btn-row {
   margin-top: 10px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 

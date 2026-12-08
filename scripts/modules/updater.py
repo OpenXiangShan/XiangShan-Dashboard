@@ -4,19 +4,27 @@ import calendar
 import heapq
 import json
 import logging
+import lzma
 import re
 import time
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from itertools import count
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
+import zlib
 
 from requests import RequestException
 
 from modules.config import UpdateConfig
 from modules.github import GitHub
-from modules.json import MetadataJson, RunListJson, ReportRegressionJson, ReportTestJson
+from modules.json import (
+    MetadataJson,
+    ReportRegressionJson,
+    ReportTestJson,
+    ReportTraceJson,
+    RunListJson,
+)
 
 
 DATA_PATH = Path(__file__).parent.parent.parent / "data"
@@ -192,6 +200,11 @@ class GithubUpdater:
             f"repos/{self.config.owner}/{self.config.repo_name}/actions/runs/{run_id}/jobs",
             params={"per_page": 100},
         )["jobs"]
+        artifact_types = {
+            name: cfg.type_
+            for cfg in self.configs
+            for name in (cfg.artifact_name, *cfg.artifact_aliases)
+        }
         def completed_at(job):
             return max([job["completed_at"] or ""] + [
                 step["completed_at"] or "" for step in job.get("steps", [])
@@ -208,10 +221,14 @@ class GithubUpdater:
                 and completed_at(job) >= artifact["created_at"]
             ]
             owner = min(owners, key=completed_at, default=None)
+            target_type = artifact_types.get(artifact["name"], self.config.type_)
             if owner is not None and owner["conclusion"] == "success":
                 kept.append(artifact)
-            elif (owner is not None and self.config.type_ == "weekly"
-                  and owner["conclusion"] in ("failure", "cancelled")):
+            elif (
+                owner is not None
+                and target_type == "weekly"
+                and owner["conclusion"] in ("failure", "cancelled")
+            ):
                 try:
                     log = self.gh.get_raw(
                         f"repos/{self.config.owner}/{self.config.repo_name}/actions/jobs/{owner['id']}/logs"
@@ -255,10 +272,18 @@ class GithubUpdater:
                 pending = [
                     target
                     for target in pending
-                    if not target.run_list.exists(target.metadata, sha)
+                    if target.config.type_ == "trace"
+                    or not target.run_list.exists(target.metadata, sha)
                 ]
                 if not pending:
                     break
+                active = [
+                    target
+                    for target in pending
+                    if not target.run_list.exists(target.metadata, sha)
+                ]
+                if not active:
+                    continue
 
                 runs = workflow_runs_for_commit(
                     self.gh,
@@ -271,7 +296,7 @@ class GithubUpdater:
                     logging.info("  -> No workflow related, skip")
                     continue
                 artifacts_by_run: dict[int, list[dict]] = {}
-                for target in pending:
+                for target in active:
                     matching = [
                         run for run in runs if run["name"] == target.config.workflow
                     ]
@@ -282,11 +307,23 @@ class GithubUpdater:
                             "  -> Multiple workflow runs found, using the first one"
                         )
                     run = matching[0]
-                    if run["conclusion"] != "success" and not include_failure:
+                    partial = (
+                        run["conclusion"] != "success"
+                        and target.config.repo == "gem5"
+                        and target.config.type_ == "trace"
+                    )
+                    if run["conclusion"] != "success" and not (
+                        include_failure or partial
+                    ):
                         logging.warning("  -> Workflow run failed, skip")
                         continue
                     if run["id"] not in artifacts_by_run:
-                        artifacts_by_run[run["id"]] = self._get_artifacts(run["id"])
+                        run_artifacts = self._get_artifacts(run["id"])
+                        if run["conclusion"] != "success" and not include_failure:
+                            run_artifacts = self._successful_job_artifacts(
+                                run["id"], run_artifacts
+                            )
+                        artifacts_by_run[run["id"]] = run_artifacts
                     artifacts = artifacts_by_run[run["id"]]
                     self._store_run(target, run, sha, commit, artifacts)
 
@@ -345,8 +382,17 @@ class GithubUpdater:
                 continue
             sha = run["head_sha"]
             matching = [
-                target for target in matching
+                target
+                for target in matching
                 if str(run["id"]) not in target.run_list.runs
+                and not (
+                    target.config.type_ == "trace"
+                    and any(
+                        target.metadata.data[rid].hash == sha
+                        and int(rid.removeprefix("imported-")) >= run["id"]
+                        for rid in target.run_list.runs
+                    )
+                )
             ]
             if not matching:
                 continue
@@ -416,6 +462,79 @@ class GithubUpdater:
                 else:
                     logging.warning("    -> unknown file type, ignore")
             note = None
+        elif config.type_ == "trace":
+            report = ReportTraceJson()
+            note = None
+            for artifact in artifacts:
+                logging.info("  -> Download %s ...", artifact["name"])
+                candidate = ReportTraceJson()
+                try:
+                    body = self.gh.actions.download_artifact(
+                        config.owner, config.repo_name, artifact["id"]
+                    )
+                    if isinstance(body, bytes):
+                        text = body.decode("utf-8").strip()
+                        if text.startswith("{"):
+                            cand_note = candidate.append_metrics_summary(
+                                json.loads(text)
+                            )
+                        else:
+                            cand_note = candidate.append_score_txt(text)
+                    elif isinstance(body, ZipFile):
+                        extra = [
+                            name
+                            for name in body.namelist()
+                            if not (
+                                Path(name).name == "metrics_summary.json"
+                                or (
+                                    Path(name).name.startswith("score")
+                                    and Path(name).name.endswith(".txt")
+                                )
+                            )
+                        ]
+                        if extra:
+                            logging.warning(
+                                "  -> Artifact %s contains unexpected files: %s, ignore",
+                                artifact["name"],
+                                extra,
+                            )
+                        cand_note = candidate.append_artifact_zip(body)
+                    else:
+                        logging.warning("    -> unknown file type, ignore")
+                        continue
+                except (
+                    BadZipFile,
+                    EOFError,
+                    OSError,
+                    zlib.error,
+                    lzma.LZMAError,
+                    RequestException,
+                    ValueError,
+                    KeyError,
+                    UnicodeDecodeError,
+                    RecursionError,
+                ) as exc:
+                    logging.warning(
+                        "  -> Invalid trace artifact %s: %s, skip",
+                        artifact["name"],
+                        exc,
+                    )
+                    continue
+                if not candidate._data:
+                    continue
+                report._data.update(candidate._data)
+                note = artifact.get("partial_note", cand_note)
+            if not report._data:
+                return
+            # Replace any older run ID recorded for the same SHA on trace suites.
+            stale_ids = [
+                rid
+                for rid in target.run_list.runs
+                if target.metadata.data[rid].hash == sha and rid != str(run["id"])
+            ]
+            for rid in stale_ids:
+                target.run_list.runs.remove(rid)
+                target.run_list.notes.pop(rid, None)
         else:
             report = ReportRegressionJson()
             note = None
@@ -470,6 +589,9 @@ class LocalUpdater:
         if self.config.type_ == "test":
             if not self.local_path.is_dir():
                 raise ValueError(f"Invalid local data dir: {self.local_path}")
+        elif self.config.type_ == "trace":
+            if not self.local_path.is_file():
+                raise ValueError(f"Invalid local data file: {self.local_path}")
         else:
             if not self.local_path.is_file():
                 raise ValueError(f"Invalid local data file: {self.local_path}")
@@ -510,6 +632,18 @@ class LocalUpdater:
                     with file.open("r", encoding="utf-8") as result:
                         report.append(testcase, float(result.read().strip()))
             note = None
+        elif self.config.type_ == "trace":
+            report = ReportTraceJson()
+            if self.local_path.suffix == ".zip":
+                with ZipFile(self.local_path) as archive:
+                    note = report.append_artifact_zip(archive)
+            elif self.local_path.suffix == ".json":
+                payload = json.loads(self.local_path.read_text(encoding="utf-8"))
+                note = report.append_metrics_summary(payload)
+            else:
+                note = report.append_score_txt(
+                    self.local_path.read_text(encoding="utf-8").strip()
+                )
         else:
             report = ReportRegressionJson()
             with self.local_path.open("r", encoding="utf-8") as result:

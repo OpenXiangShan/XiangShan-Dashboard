@@ -1,5 +1,6 @@
 import { reactive } from "vue";
 import { version as appVersion } from "../../package.json";
+import { isTraceMetricKey, type TraceMetricKey } from "../config/traceMetrics";
 
 export type QuickRangePreset =
   "lastWeek" | "lastMonth" | "last3Months" | "lastTenRuns" | "allRuns";
@@ -14,6 +15,7 @@ export interface DashboardSettings {
   selectedBenchmarks: string[];
   selectedTabId: string;
   selectedSubset: string;
+  selectedMetric: TraceMetricKey;
 }
 
 const settingsKey = "xs-dashboard-settings";
@@ -29,6 +31,7 @@ function createDefaultSettings(): DashboardSettings {
     selectedBenchmarks: [],
     selectedTabId: "score-weekly",
     selectedSubset: "",
+    selectedMetric: "ipc",
   };
 }
 
@@ -48,7 +51,11 @@ export function useDashboardSettings() {
       }
       const saved = localStorage.getItem(settingsKey);
       if (!saved) return;
-      Object.assign(state, JSON.parse(saved) as DashboardSettings);
+      const parsed = JSON.parse(saved) as Partial<DashboardSettings>;
+      Object.assign(state, parsed);
+      if (!parsed.selectedMetric || !isTraceMetricKey(parsed.selectedMetric)) {
+        state.selectedMetric = "ipc";
+      }
     } catch (err) {
       console.warn("Failed to load settings", err);
       clear();

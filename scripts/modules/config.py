@@ -12,7 +12,7 @@ GEM5_BRANCH = "xs-dev"
 class UpdateConfig:
     """Map a dashboard dataset to its upstream workflow and artifact."""
 
-    type_: Literal["test", "nightly", "weekly"]
+    type_: Literal["test", "nightly", "weekly", "trace"]
     repo: str
     repo_name: str
     workflow: str
@@ -27,7 +27,7 @@ class UpdateConfig:
     artifact_aliases: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        if self.type_ not in ("test", "nightly", "weekly"):
+        if self.type_ not in ("test", "nightly", "weekly", "trace"):
             raise ValueError(f"Unsupported update type: {self.type_}")
         if self.discovery not in ("commits", "runs"):
             raise ValueError(f"Unsupported discovery: {self.discovery}")
@@ -41,7 +41,13 @@ class UpdateConfig:
             self.compiler is not None or self.spec is not None
         ):
             raise ValueError("Test updates do not have a compiler or spec")
-        if self.type_ != "test" and (self.compiler is None or self.spec is None):
+        if self.type_ == "trace" and (
+            self.compiler is not None or self.spec is None
+        ):
+            raise ValueError("Trace updates require a suite (spec) and no compiler")
+        if self.type_ in ("nightly", "weekly") and (
+            self.compiler is None or self.spec is None
+        ):
             raise ValueError("Regression updates require a compiler and spec")
 
     @property
@@ -70,6 +76,9 @@ class UpdateConfig:
     def data_path(self, root: Path) -> Path:
         if self.type_ == "test":
             return self.branch_path(root) / "ipc"
+        if self.type_ == "trace":
+            assert self.spec is not None
+            return self.branch_path(root) / self.variant / self.spec
         assert self.spec is not None and self.compiler is not None
         return self.branch_path(root) / self.variant / self.spec / self.compiler
 
@@ -282,6 +291,46 @@ CONFIGS = (
         branch=GEM5_BRANCH,
         compiler="gcc",
         spec="spec06",
+    ),
+    UpdateConfig(
+        "trace",
+        "gem5",
+        "GEM5",
+        "gem5 Trace Performance Test(0.3c)",
+        "score-trace-google-0.3c",
+        discovery="commits",
+        event="push",
+        branch=GEM5_BRANCH,
+        spec="google-0.3c",
+    ),
+    UpdateConfig(
+        "trace",
+        "gem5",
+        "GEM5",
+        "gem5 Trace Performance Test(0.3c)",
+        "score-trace-cbp-0.3c",
+        discovery="commits",
+        event="push",
+        branch=GEM5_BRANCH,
+        spec="cbp-0.3c",
+    ),
+    UpdateConfig(
+        "trace",
+        "gem5",
+        "GEM5",
+        "gem5 Weekly Performance Test",
+        "score-trace-google",
+        branch=GEM5_BRANCH,
+        spec="google",
+    ),
+    UpdateConfig(
+        "trace",
+        "gem5",
+        "GEM5",
+        "gem5 Weekly Performance Test",
+        "score-trace-cbp",
+        branch=GEM5_BRANCH,
+        spec="cbp",
     ),
 )
 

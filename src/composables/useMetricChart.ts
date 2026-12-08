@@ -17,7 +17,12 @@ import {
   type SpecCategory,
   type SpecVersion,
 } from "../config/spec";
-import type { NormalizedRun, ReportPayload } from "../types/data";
+import {
+  formatMetricAxisLabel,
+  formatScaledMetricValue,
+  getTraceMetricDef,
+} from "../config/traceMetrics";
+import type { MetricKey, NormalizedRun, ReportPayload } from "../types/data";
 import { formatDate } from "../services/dataService";
 import { isSpecBenchmark } from "./useBenchmarkSelection";
 
@@ -97,7 +102,8 @@ function pointStyleFor(
   specVersion: SpecVersion,
 ): "circle" | "triangle" | "star" | "rect" {
   name = name.replace(/^\d+\./, ""); // remove numeric prefix
-  if (name.startsWith("GEOMEAN")) return "star";
+  if (name.startsWith("GEOMEAN") || name === "OVERALL") return "star";
+  if (name.startsWith("CATEGORY(")) return "rect";
   if (isSpecBenchmark(name, specVersion, "int")) return "rect";
   if (isSpecBenchmark(name, specVersion, "fp")) return "triangle";
   return "circle";
@@ -105,7 +111,7 @@ function pointStyleFor(
 
 function computeGeomean(
   payload: ReportPayload,
-  metricKey: "ipc" | "score",
+  metricKey: MetricKey,
   specVersion?: SpecVersion,
   category?: SpecCategory,
 ): number | null {
@@ -128,25 +134,34 @@ function computeGeomean(
 function resolveValue(
   payload: ReportPayload | undefined,
   benchmark: string,
-  metricKey: "ipc" | "score",
+  metricKey: MetricKey,
   specVersion: SpecVersion,
+  scale: number,
 ): number | null {
   if (!payload) return null;
-  if (benchmark === "GEOMEAN") return computeGeomean(payload, metricKey);
+  if (benchmark === "GEOMEAN") {
+    const val = computeGeomean(payload, metricKey);
+    return val === null ? null : val * scale;
+  }
   if (benchmark === getSpecGeomeanName(specVersion, "int")) {
-    return computeGeomean(payload, metricKey, specVersion, "int");
+    const val = computeGeomean(payload, metricKey, specVersion, "int");
+    return val === null ? null : val * scale;
   }
   if (benchmark === getSpecGeomeanName(specVersion, "fp")) {
-    return computeGeomean(payload, metricKey, specVersion, "fp");
+    const val = computeGeomean(payload, metricKey, specVersion, "fp");
+    return val === null ? null : val * scale;
   }
   const value = payload[benchmark]?.[metricKey];
-  return typeof value === "number" ? value : null;
+  return typeof value === "number" && Number.isFinite(value)
+    ? value * scale
+    : null;
 }
 
 export function renderMetricChart(args: {
   canvas: HTMLCanvasElement;
   chart: Chart | null;
   tab: ChartConfig;
+  metricKey: MetricKey;
   runs: NormalizedRun[];
   selectedBenchmarks: string[];
   selectedBranch: string;
@@ -159,6 +174,7 @@ export function renderMetricChart(args: {
     canvas,
     chart,
     tab,
+    metricKey,
     runs,
     selectedBenchmarks,
     selectedBranch,
@@ -181,34 +197,47 @@ export function renderMetricChart(args: {
     tab.axisMode === "date" ? formatDate(run.dateMs) : run.runId,
   );
   const isSinglePoint = labels.length === 1;
-  const metricLabel = tab.metricKey === "ipc" ? "IPC" : "Score";
+  const traceMetric = tab.supportsMetricSelector
+    ? getTraceMetricDef(metricKey)
+    : undefined;
+  const scale = traceMetric?.scale ?? 1;
+  const metricLabel = tab.supportsMetricSelector
+    ? formatMetricAxisLabel(metricKey)
+    : metricKey === "ipc"
+      ? "IPC"
+      : "Score";
 
   const datasets: ChartDataset<"line">[] = selectedBenchmarks.map(
     (name, idx) => {
       const color = colorForIndex(idx);
-      const isGeomean = name.startsWith("GEOMEAN");
+      const isPrimary = name.startsWith("GEOMEAN") || name === "OVERALL";
+      const isCategory = name.startsWith("CATEGORY(");
+      const borderWidth = isPrimary ? 4 : isCategory ? 2.5 : 2;
+      const pointRadius = isPrimary ? 6 : isCategory ? 4 : 3;
+      const pointHoverRadius = isPrimary ? 9 : isCategory ? 6 : 5;
       return {
         label: name,
         data: runs.map((run) =>
           resolveValue(
             runDataByHash[run.hash],
             name,
-            tab.metricKey,
+            metricKey,
             specVersion,
+            scale,
           ),
         ),
         borderColor: color,
         backgroundColor: color,
         tension: 0,
-        spanGaps: true,
-        pointRadius: isGeomean ? 6 : 3,
-        pointHoverRadius: isGeomean ? 9 : 5,
-        borderWidth: isGeomean ? 4 : 2,
+        spanGaps: !tab.supportsMetricSelector,
+        pointRadius,
+        pointHoverRadius,
+        borderWidth,
         pointStyle: pointStyleFor(name, specVersion),
         _baseColor: color,
-        _baseBorderWidth: isGeomean ? 4 : 2,
-        _basePointRadius: isGeomean ? 6 : 3,
-        _basePointHoverRadius: isGeomean ? 9 : 5,
+        _baseBorderWidth: borderWidth,
+        _basePointRadius: pointRadius,
+        _basePointHoverRadius: pointHoverRadius,
       };
     },
   );
@@ -227,11 +256,19 @@ export function renderMetricChart(args: {
       case "ipc-commit":
         return `https://github.com/OpenXiangShan/XiangShan/commit/${encodeURIComponent(hash)}`;
       case "score-nightly":
-      case "score-weekly":
+      case "score-weekly": {
         const prevHash = runs[point.index - 1]?.hash;
         const repo = selectedBranch.startsWith("gem5") ? "gem5" : "XiangShan";
         if (!prevHash) return;
         return `https://github.com/OpenXiangShan/${repo}/compare/${encodeURIComponent(prevHash)}...${encodeURIComponent(hash)}`;
+      }
+      case "trace-perf": {
+        const prevHash = runs[point.index - 1]?.hash;
+        if (!prevHash) {
+          return `https://github.com/OpenXiangShan/GEM5/commit/${encodeURIComponent(hash)}`;
+        }
+        return `https://github.com/OpenXiangShan/GEM5/compare/${encodeURIComponent(prevHash)}...${encodeURIComponent(hash)}`;
+      }
     }
   }
 
@@ -282,8 +319,14 @@ export function renderMetricChart(args: {
         tooltip: {
           callbacks: {
             title: (items) => runs[items[0].dataIndex]?.title || "",
-            label: (item) =>
-              `${item.dataset.label}: ${metricLabel} ${item.formattedValue}`,
+            label: (item) => {
+              const rawY = item.parsed.y;
+              const formatted =
+                tab.supportsMetricSelector && typeof rawY === "number"
+                  ? formatScaledMetricValue(metricKey, rawY)
+                  : item.formattedValue;
+              return `${item.dataset.label}: ${metricLabel} ${formatted}`;
+            },
             afterLabel: (item) => {
               const run = runs[item.dataIndex];
               if (!run) return [];
