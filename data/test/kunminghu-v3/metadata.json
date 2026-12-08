@@ -1,4 +1,24 @@
 {
+  "47789730721": {
+    "hash": "900800770d7f0d5085957b7b53bb9a7a7235e892",
+    "title": "fix(MMU): fix L3 page cache replacement update (#6944)",
+    "date": 1796635502
+  },
+  "47786967076": {
+    "hash": "4b7e1976f9b5aef3a683a5a6945e884f0d273858",
+    "title": "fix(mem): use pointer-masked EA for memory triggers (#7044)",
+    "date": 1796634512
+  },
+  "47786857256": {
+    "hash": "9c700efc979d92e2706bbe2a273fd8898e3e2ac1",
+    "title": "refactor(redirect): gate runahead checkpoint debug field (#7010)",
+    "date": 1796634471
+  },
+  "47767062881": {
+    "hash": "86f7704ec05f3edb3362076b8084eea4ab0c4bd6",
+    "title": "ci(release): use clang to build xspdb (#7122)",
+    "date": 1796626262
+  },
   "47249275489": {
     "hash": "3c75c53c90d86bcff671db46bfe981d3d2845c6f",
     "title": "fix(csr): fix hvictl VS interrupt injection for IID 0, 2, 6, 10 and >= 64 (#7100)",
