@@ -1,4 +1,84 @@
 {
+  "48033355486": {
+    "hash": "413db37db17929ff26a279bccd5b7ef28dce9cb0",
+    "title": "matrix: Implement the CUTE execution backend (#1369)",
+    "date": 1796723365
+  },
+  "48033355364": {
+    "hash": "413db37db17929ff26a279bccd5b7ef28dce9cb0",
+    "title": "matrix: Implement the CUTE execution backend (#1369)",
+    "date": 1796723365
+  },
+  "48033141537": {
+    "hash": "7f4b183bf52aca032f2dce50ea45d2448dd433e6",
+    "title": "arch-riscv: Fix RVV widening conversions for 16-bit inputs (#1372)",
+    "date": 1796723290
+  },
+  "48033141275": {
+    "hash": "7f4b183bf52aca032f2dce50ea45d2448dd433e6",
+    "title": "arch-riscv: Fix RVV widening conversions for 16-bit inputs (#1372)",
+    "date": 1796723290
+  },
+  "48033140945": {
+    "hash": "7f4b183bf52aca032f2dce50ea45d2448dd433e6",
+    "title": "arch-riscv: Fix RVV widening conversions for 16-bit inputs (#1372)",
+    "date": 1796723290
+  },
+  "48031068698": {
+    "hash": "4a8fb7c5484c011bd5160a01324770c1b85f7ee6",
+    "title": "perf(mem-cache): Compact snoop masks for up to 64 ports (#1402)",
+    "date": 1796722557
+  },
+  "48031068675": {
+    "hash": "4a8fb7c5484c011bd5160a01324770c1b85f7ee6",
+    "title": "perf(mem-cache): Compact snoop masks for up to 64 ports (#1402)",
+    "date": 1796722557
+  },
+  "48019982280": {
+    "hash": "16442d73509df9b6ba21d519b63ff669db8448ef",
+    "title": "feat(mem-cache): Model paired I-cache data bank conflicts (#1452)",
+    "date": 1796718533
+  },
+  "48019982075": {
+    "hash": "16442d73509df9b6ba21d519b63ff669db8448ef",
+    "title": "feat(mem-cache): Model paired I-cache data bank conflicts (#1452)",
+    "date": 1796718533
+  },
+  "48019981895": {
+    "hash": "16442d73509df9b6ba21d519b63ff669db8448ef",
+    "title": "feat(mem-cache): Model paired I-cache data bank conflicts (#1452)",
+    "date": 1796718533
+  },
+  "48015154001": {
+    "hash": "40e3c13050545f3f50888f0a7c7bfaf0dc0db837",
+    "title": "fix(cpu-o3): Limit demand fetches to predicted 8B banks (#1436)",
+    "date": 1796716661
+  },
+  "48015153849": {
+    "hash": "40e3c13050545f3f50888f0a7c7bfaf0dc0db837",
+    "title": "fix(cpu-o3): Limit demand fetches to predicted 8B banks (#1436)",
+    "date": 1796716661
+  },
+  "48015153702": {
+    "hash": "40e3c13050545f3f50888f0a7c7bfaf0dc0db837",
+    "title": "fix(cpu-o3): Limit demand fetches to predicted 8B banks (#1436)",
+    "date": 1796716661
+  },
+  "47981590172": {
+    "hash": "e73bb56e0990734c7037385ac27069d7e2ad1a08",
+    "title": "perf(bpu): Use final TAGE direction for MGSC bias fallback (#1477)",
+    "date": 1796701660
+  },
+  "47981590086": {
+    "hash": "e73bb56e0990734c7037385ac27069d7e2ad1a08",
+    "title": "perf(bpu): Use final TAGE direction for MGSC bias fallback (#1477)",
+    "date": 1796701660
+  },
+  "47981590074": {
+    "hash": "e73bb56e0990734c7037385ac27069d7e2ad1a08",
+    "title": "perf(bpu): Use final TAGE direction for MGSC bias fallback (#1477)",
+    "date": 1796701660
+  },
   "47790982899": {
     "hash": "3a4f35df5df0b0f06f70a79b70e8f7bc325e7bc2",
     "title": "arch-riscv: Implement full-system Matrix instructions and CSRs (#1368)",

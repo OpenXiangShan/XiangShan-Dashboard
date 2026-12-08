@@ -1,4 +1,34 @@
 {
+  "48061771767": {
+    "hash": "b2a4d86d0661460275b2ec41592c03b493361426",
+    "title": "fix(csr): prevent minstret from counting its own writing instruction (#6501)",
+    "date": 1796733523
+  },
+  "48046164618": {
+    "hash": "89d09cd469d630aa25d38fa39568c15d7f5b1801",
+    "title": "refactor(rob): organize CSR wiring, retirement pointers, and entry updates",
+    "date": 1796727891
+  },
+  "48028339649": {
+    "hash": "97cca814d9544c914661faabae0d68ea77ebefa3",
+    "title": "fix(sim): generate rtc_clock with a ClockGate to keep GSIM timer rate (#6872)",
+    "date": 1796721608
+  },
+  "48008488405": {
+    "hash": "6804848b0cf531ad1fc9ad0258ae93026eb2d59c",
+    "title": "fix(topdown): adapt analysis and plotting to counter metadata (#7105)",
+    "date": 1796713885
+  },
+  "47796244411": {
+    "hash": "dde6d7c99e3ae8eb03349b02d345090bc9079923",
+    "title": "fix(dcache):  close probe window during multi-beat refills (#6932)",
+    "date": 1796637803
+  },
+  "47791472818": {
+    "hash": "5cb8f0bdbba75c642c0557fe97d795bbc0119cc0",
+    "title": "fix(MDP): give NO_SPEC_LOAD loads an older store to wait for (#7083)",
+    "date": 1796636109
+  },
   "47789730721": {
     "hash": "900800770d7f0d5085957b7b53bb9a7a7235e892",
     "title": "fix(MMU): fix L3 page cache replacement update (#6944)",
