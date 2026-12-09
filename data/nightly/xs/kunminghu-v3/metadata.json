@@ -1,4 +1,9 @@
 {
+  "48095744807": {
+    "hash": "b2a4d86d0661460275b2ec41592c03b493361426",
+    "title": "fix(csr): prevent minstret from counting its own writing instruction (#6501)",
+    "date": 1796733523
+  },
   "47537137553": {
     "hash": "3c75c53c90d86bcff671db46bfe981d3d2845c6f",
     "title": "fix(csr): fix hvictl VS interrupt injection for IID 0, 2, 6, 10 and >= 64 (#7100)",

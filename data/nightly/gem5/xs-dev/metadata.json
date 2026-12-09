@@ -1,4 +1,44 @@
 {
+  "48289186355": {
+    "hash": "b078ffd2ba011edef602837adf1d51f11f9ffaad",
+    "title": "cpu-o3: Submit committed Matrix commands to the CUTE backend (#1370)",
+    "date": 1796814802
+  },
+  "48289185975": {
+    "hash": "b078ffd2ba011edef602837adf1d51f11f9ffaad",
+    "title": "cpu-o3: Submit committed Matrix commands to the CUTE backend (#1370)",
+    "date": 1796814802
+  },
+  "48289185934": {
+    "hash": "b078ffd2ba011edef602837adf1d51f11f9ffaad",
+    "title": "cpu-o3: Submit committed Matrix commands to the CUTE backend (#1370)",
+    "date": 1796814802
+  },
+  "48221448812": {
+    "hash": "27a00254c2f1308604008b2483355305d730939b",
+    "title": "fix(mem-ruby): Preserve KMHV3 coherent writes and SMT ordering (#1419)",
+    "date": 1796787046
+  },
+  "48221448663": {
+    "hash": "27a00254c2f1308604008b2483355305d730939b",
+    "title": "fix(mem-ruby): Preserve KMHV3 coherent writes and SMT ordering (#1419)",
+    "date": 1796787046
+  },
+  "48221448658": {
+    "hash": "27a00254c2f1308604008b2483355305d730939b",
+    "title": "fix(mem-ruby): Preserve KMHV3 coherent writes and SMT ordering (#1419)",
+    "date": 1796787046
+  },
+  "48216797784": {
+    "hash": "97c6ab0d665e32eba31e28bd415b7de9c6998252",
+    "title": "feat(cpu-o3): Add TraceStaticInst and exact trace mem offsets (#1444)",
+    "date": 1796784877
+  },
+  "48216797746": {
+    "hash": "97c6ab0d665e32eba31e28bd415b7de9c6998252",
+    "title": "feat(cpu-o3): Add TraceStaticInst and exact trace mem offsets (#1444)",
+    "date": 1796784877
+  },
   "48033355486": {
     "hash": "413db37db17929ff26a279bccd5b7ef28dce9cb0",
     "title": "matrix: Implement the CUTE execution backend (#1369)",

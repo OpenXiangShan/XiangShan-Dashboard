@@ -1,4 +1,14 @@
 {
+  "48285828550": {
+    "hash": "266718a739ffcc3472c3ecf0d9852ec35aa636aa",
+    "title": "fix(missqueue): use parallel pipe registers for store conflict checks (#7176)",
+    "date": 1796813630
+  },
+  "48246021071": {
+    "hash": "cf843a6f464b363949983fcbe14d4e9856150a65",
+    "title": "chore(xspdb): support the new xspcomm runtime (#7149)",
+    "date": 1796798612
+  },
   "48061771767": {
     "hash": "b2a4d86d0661460275b2ec41592c03b493361426",
     "title": "fix(csr): prevent minstret from counting its own writing instruction (#6501)",
