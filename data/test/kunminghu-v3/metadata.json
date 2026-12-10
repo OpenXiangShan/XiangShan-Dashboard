@@ -1,4 +1,34 @@
 {
+  "48517101090": {
+    "hash": "6c932c4217ab66b61f4581152bafdb4c3715c265",
+    "title": "feat(tracertl): add the TraceRTL trace-driven frontend (#6774)",
+    "date": 1796895670
+  },
+  "48511914161": {
+    "hash": "b49f16763036af022bb81be4e2823cac77a4b331",
+    "title": "fix(csr): gate satpFlushFirstFetchFault GPA expansion by vsatp Bare mode",
+    "date": 1796893860
+  },
+  "48501915597": {
+    "hash": "2f65fd2bfbd771f0f302f194b55566a765f81277",
+    "title": "fix(csr): carry interrupt metadata through ROB (#7143)",
+    "date": 1796890143
+  },
+  "48494591078": {
+    "hash": "33feeef630b0bec1894fd641b32f75558199e34b",
+    "title": "fix(dret): stop updating dcsr on dret execution",
+    "date": 1796887136
+  },
+  "48490592536": {
+    "hash": "a504cb4cf6f9dd6589d1144eed3d5b4bf9a43c60",
+    "title": "fix(MDP): fix overflow of not issue store calculate (#6990)",
+    "date": 1796885414
+  },
+  "48490290790": {
+    "hash": "38ac881d40a17feb0acbf2cd71f0db52bffe7ec5",
+    "title": "refactor(MissQueue): optimize enqueue logic of MissQueue (#7180)",
+    "date": 1796885278
+  },
   "48451246265": {
     "hash": "9a65d57ba2a7b3dab3152485bdfb28a62542f54b",
     "title": "feat(Bpu,Ftq): widen Bpu-Ftq enqueue interface to multiple prediction blocks (#6797)",
