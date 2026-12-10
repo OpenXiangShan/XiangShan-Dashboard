@@ -31,7 +31,7 @@
         type="button"
         @click="$emit('selectPreset', 'geomean')"
       >
-        {{ t("geomean") }}
+        {{ useOverallLabel ? t("overall") : t("geomean") }}
       </button>
       <button
         v-if="showSpecButtons"
@@ -80,6 +80,7 @@ defineProps<{
   selected: string[];
   activeQuickPreset: QuickBenchmarkPreset | null;
   showSpecButtons: boolean;
+  useOverallLabel?: boolean;
 }>();
 
 defineEmits<{

@@ -1,6 +1,7 @@
 import type { SpecVersion } from "../config/spec";
+import { isTraceMetricKey, type TraceMetricKey } from "../config/traceMetrics";
 
-export type MetricKey = "ipc" | "score";
+export type MetricKey = "ipc" | "score" | TraceMetricKey;
 
 export interface MetadataEntry {
   hash: string;
@@ -47,7 +48,7 @@ export interface NormalizedRun {
 }
 
 export function isMetricKey(key: string): key is MetricKey {
-  return key === "ipc" || key === "score";
+  return key === "ipc" || key === "score" || isTraceMetricKey(key);
 }
 
 export function assertBranchList(value: unknown): BranchList {
@@ -170,12 +171,12 @@ export function assertReportPayload(value: unknown): ReportPayload {
 
     for (const key of keys) {
       if (!isMetricKey(key)) {
-        throw new Error(`unsupported metric key ${key}, expected ipc|score`);
+        throw new Error(`unsupported metric key ${key}`);
       }
       const val = metricObj[key];
-      if (typeof val !== "number" || Number.isNaN(val)) {
+      if (typeof val !== "number" || !Number.isFinite(val)) {
         throw new Error(
-          `metric ${key} for ${benchmark} must be a float number`,
+          `metric ${key} for ${benchmark} must be a finite number`,
         );
       }
     }

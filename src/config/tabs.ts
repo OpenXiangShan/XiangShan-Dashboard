@@ -10,11 +10,12 @@ interface TabConfigBase {
 
 export interface ChartConfig extends TabConfigBase {
   kind: "chart";
-  id: "ipc-commit" | "score-nightly" | "score-weekly";
+  id: "ipc-commit" | "score-nightly" | "score-weekly" | "trace-perf";
   datasetRoot: string;
   metricKey: MetricKey;
   axisMode: AxisMode;
   supportsSpecButtons: boolean;
+  supportsMetricSelector?: boolean;
   defaultSpecVersion: SpecVersion;
   coverage: string | null;
 }
@@ -59,6 +60,18 @@ export const DASHBOARD_TABS: TabConfig[] = [
     supportsSpecButtons: true,
     defaultSpecVersion: "06",
     coverage: "1.0c",
+  },
+  {
+    kind: "chart",
+    id: "trace-perf",
+    titleKey: "tabsTrace",
+    datasetRoot: "data/trace",
+    metricKey: "ipc",
+    axisMode: "date",
+    supportsSpecButtons: false,
+    supportsMetricSelector: true,
+    defaultSpecVersion: "06",
+    coverage: null,
   },
   {
     kind: "comparison",

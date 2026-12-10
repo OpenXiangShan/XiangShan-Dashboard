@@ -68,11 +68,14 @@
             :branches="branches"
             :selected-branch="selectedBranch"
             :selected-subset="selectedSubset"
+            :selected-metric="selectedMetric"
+            :available-metrics="availableTraceMetrics"
             :start-date-str="startDateStr"
             :end-date-str="endDateStr"
             :active-quick-preset="quickRangePreset"
             @branch-change="onBranchChange"
             @subset-change="onSubsetChange"
+            @metric-change="onMetricChange"
             @start-date-change="onStartDateChange"
             @end-date-change="onEndDateChange"
             @set-quick-preset="setQuickPreset"
@@ -83,21 +86,21 @@
             :selected="selectedBenchmarks"
             :active-quick-preset="quickBenchmarkPreset"
             :show-spec-buttons="activeChartTab.supportsSpecButtons"
+            :use-overall-label="Boolean(activeChartTab.supportsMetricSelector)"
             @select-preset="onSelectBenchmarkPreset"
             @clear-selection="onClearSelection"
             @toggle-benchmark="onToggleBenchmark"
           />
           <Exporter
             :t="t"
-            :disabled="
-              selectedBenchmarks.length === 0 || filteredRuns.length === 0
-            "
+            :disabled="!hasPlottableChartData"
             :on-export="exportChartPng"
           />
         </aside>
         <MetricChartPanel
           ref="metricChartPanel"
           :tab="activeChartTab"
+          :metric-key="activeMetricKey"
           :summary="chartSummary"
           :runs="filteredRuns"
           :selected-benchmarks="selectedBenchmarks"
@@ -169,6 +172,12 @@ import Exporter from "./components/sidebars/Exporter.vue";
 import MetricChartPanel from "./components/panels/MetricChartPanel.vue";
 import ComparisonPanel from "./components/panels/ComparisonPanel.vue";
 import { DASHBOARD_TABS, type ChartConfig } from "./config/tabs";
+import {
+  formatMetricAxisLabel,
+  isTraceMetricKey,
+  TRACE_METRIC_KEYS,
+  type TraceMetricKey,
+} from "./config/traceMetrics";
 import { useLocale } from "./composables/useLocale";
 import { useDashboardSettings } from "./composables/useDashboardSettings";
 import type {
@@ -203,7 +212,7 @@ import {
   loadRunIndex,
   loadSubsetList,
 } from "./services/dataService";
-import type { NormalizedRun, ReportPayload } from "./types/data";
+import type { MetricKey, NormalizedRun, ReportPayload } from "./types/data";
 import type {
   ClipboardMetadata,
   ComparisonCoverage,
@@ -244,6 +253,17 @@ const branches = ref<string[]>([]);
 const chartSubsets = ref<string[]>([]);
 const selectedBranch = ref(settings.selectedBranch);
 const selectedSubset = ref(settings.selectedSubset);
+const selectedMetric = ref<TraceMetricKey>(settings.selectedMetric);
+const availableTraceMetrics = ref<TraceMetricKey[]>([]);
+const activeMetricKey = computed<MetricKey>(() => {
+  if (!activeChartTab.value.supportsMetricSelector) {
+    return activeChartTab.value.metricKey;
+  }
+  if (availableTraceMetrics.value.includes(selectedMetric.value)) {
+    return selectedMetric.value;
+  }
+  return availableTraceMetrics.value[0] || "ipc";
+});
 const activeChartSubset = computed(() => {
   const subsets = chartSubsets.value;
   if (!subsets.length) return undefined;
@@ -261,6 +281,9 @@ const chartSummary = computed(() => {
   const parts = [formatPathLabel(selectedBranch.value || t("branch"))];
   if (chartSubsets.value.length && activeChartSubset.value) {
     parts.push(formatPathLabel(activeChartSubset.value));
+  }
+  if (activeChartTab.value.supportsMetricSelector) {
+    parts.push(formatMetricAxisLabel(activeMetricKey.value));
   }
 
   const first = filteredRuns.value[0];
@@ -289,6 +312,21 @@ const runDataByHash = ref<Record<string, ReportPayload>>({});
 
 const availableBenchmarks = ref<string[]>([]);
 const selectedBenchmarks = ref<string[]>([]);
+const hasPlottableChartData = computed(() => {
+  if (!filteredRuns.value.length || !selectedBenchmarks.value.length) {
+    return false;
+  }
+  if (!activeChartTab.value.supportsMetricSelector) return true;
+  const key = activeMetricKey.value;
+  return filteredRuns.value.some((run) => {
+    const payload = runDataByHash.value[run.hash];
+    if (!payload) return false;
+    return selectedBenchmarks.value.some((name) => {
+      const value = payload[name]?.[key];
+      return typeof value === "number" && Number.isFinite(value);
+    });
+  });
+});
 const quickBenchmarkPreset = ref<QuickBenchmarkPreset | null>(
   settings.quickBenchmarkPreset,
 );
@@ -854,6 +892,7 @@ function persist() {
   settings.selectedTabId = selectedTabId.value;
   settings.selectedSubset = selectedSubset.value;
   settings.selectedBranch = selectedBranch.value;
+  settings.selectedMetric = selectedMetric.value;
   settings.startDateStr = startDateStr.value;
   settings.endDateStr = endDateStr.value;
   settings.quickRangePreset = quickRangePreset.value;
@@ -862,8 +901,25 @@ function persist() {
   saveSettings();
 }
 
+function selectTraceDefault(available: string[]): string[] {
+  const aggregate = available.filter(
+    (name) => name === "OVERALL" || name.startsWith("CATEGORY("),
+  );
+  return aggregate.length ? aggregate : available.slice(0, 1);
+}
+
 function selectBenchmarksForPreset(preset: QuickBenchmarkPreset): string[] {
   const available = availableBenchmarks.value;
+  if (activeChartTab.value.supportsMetricSelector) {
+    if (preset === "default") return selectTraceDefault(available);
+    if (preset === "all") return [...available];
+    if (preset === "geomean") {
+      return available.includes("OVERALL")
+        ? ["OVERALL"]
+        : selectTraceDefault(available);
+    }
+    return selectTraceDefault(available);
+  }
   if (preset === "default") return selectDefault(available);
   if (preset === "all") return [...available];
   if (preset === "geomean") {
@@ -883,6 +939,8 @@ function syncSelection() {
   const valid = availableBenchmarks.value.filter((tc) => selectedSet.has(tc));
   if (valid.length) {
     selectedBenchmarks.value = valid;
+  } else if (activeChartTab.value.supportsMetricSelector) {
+    selectedBenchmarks.value = selectTraceDefault(availableBenchmarks.value);
   } else {
     selectedBenchmarks.value = selectDefault(availableBenchmarks.value);
   }
@@ -949,12 +1007,58 @@ async function refreshRuns(context: ChartLoadContext) {
   runDataByHash.value = { ...dataByHash };
 
   const set = new Set<string>();
+  const metricSet = new Set<TraceMetricKey>();
   for (const run of filtered) {
     const payload = dataByHash[run.hash];
     if (!payload) continue;
-    Object.keys(payload).forEach((name) => set.add(name));
+    for (const [name, entry] of Object.entries(payload)) {
+      set.add(name);
+      if (context.tab.supportsMetricSelector) {
+        for (const key of Object.keys(entry)) {
+          if (isTraceMetricKey(key)) metricSet.add(key);
+        }
+      }
+    }
   }
 
+  if (context.tab.supportsMetricSelector) {
+    const orderedMetrics = TRACE_METRIC_KEYS.filter((key) =>
+      metricSet.has(key),
+    );
+    const categories = Array.from(set)
+      .filter((name) => name.startsWith("CATEGORY("))
+      .sort();
+    const workloads = Array.from(set)
+      .filter((name) => name !== "OVERALL" && !name.startsWith("CATEGORY("))
+      .sort();
+    const available = [
+      ...(set.has("OVERALL") ? ["OVERALL"] : []),
+      ...categories,
+      ...workloads,
+    ];
+    if (!isCurrentChartLoad(context)) return;
+    availableTraceMetrics.value = orderedMetrics;
+    availableBenchmarks.value = available;
+    geomeanMissing.value = {};
+    syncSelection();
+    if (orderedMetrics.length) {
+      if (!orderedMetrics.includes(selectedMetric.value)) {
+        selectedMetric.value = orderedMetrics[0];
+      }
+      if (
+        selectedMetric.value === "ipc" &&
+        !hasPlottableChartData.value &&
+        orderedMetrics.includes("ci_ipc") &&
+        selectedBenchmarks.value.includes("OVERALL")
+      ) {
+        selectedMetric.value = "ci_ipc";
+      }
+    }
+    persist();
+    return;
+  }
+
+  availableTraceMetrics.value = [];
   const specVersion = context.subset
     ? specVersionFromSubset(context.subset)
     : context.tab.defaultSpecVersion;
@@ -1052,6 +1156,13 @@ async function loadCurrentTabData() {
     );
     if (!isCurrentChartLoad(request)) return;
     branches.value = branchConfig.branches;
+    if (!branches.value.length) {
+      chartSubsets.value = [];
+      availableTraceMetrics.value = [];
+      availableBenchmarks.value = [];
+      selectedBenchmarks.value = [];
+      return;
+    }
     const branch = branches.value.includes(selectedBranch.value)
       ? selectedBranch.value
       : branchConfig.default || branches.value[0] || "";
@@ -1092,18 +1203,20 @@ async function loadCurrentTabData() {
       quickRangePreset.value = "lastMonth";
     } else if (
       quickRangePreset.value === "last3Months" &&
-      request.tab.id !== "score-weekly"
+      request.tab.id !== "score-weekly" &&
+      request.tab.id !== "trace-perf"
     ) {
       quickRangePreset.value = "lastMonth";
     } else if (
       quickRangePreset.value === "allRuns" &&
-      request.tab.id !== "score-weekly"
+      request.tab.id !== "score-weekly" &&
+      request.tab.id !== "trace-perf"
     ) {
       quickRangePreset.value = "lastMonth";
     }
     if (!quickRangePreset.value && (!startDateStr.value || !endDateStr.value)) {
       setQuickPreset(
-        request.tab.id === "score-weekly"
+        request.tab.id === "score-weekly" || request.tab.id === "trace-perf"
           ? defaultQuickRangePreset
           : "lastWeek",
         false,
@@ -1165,6 +1278,26 @@ async function onSubsetChange(nextSubset: string) {
   persist();
   selectedBenchmarks.value = [];
   await loadCurrentTabData();
+}
+
+function onMetricChange(nextMetric: string) {
+  if (!isTraceMetricKey(nextMetric) || nextMetric === selectedMetric.value) {
+    return;
+  }
+  selectedMetric.value = nextMetric;
+  if (
+    !hasPlottableChartData.value &&
+    availableBenchmarks.value.includes("OVERALL") &&
+    filteredRuns.value.some(
+      (run) =>
+        typeof runDataByHash.value[run.hash]?.OVERALL?.[nextMetric] ===
+        "number",
+    )
+  ) {
+    quickBenchmarkPreset.value = null;
+    selectedBenchmarks.value = ["OVERALL"];
+  }
+  persist();
 }
 
 function onStartDateChange(value: string) {
@@ -1230,6 +1363,7 @@ onMounted(async () => {
     selectedTabId.value = settings.selectedTabId;
     selectedBranch.value = settings.selectedBranch;
     selectedSubset.value = settings.selectedSubset;
+    selectedMetric.value = settings.selectedMetric;
     startDateStr.value = settings.startDateStr;
     endDateStr.value = settings.endDateStr;
     quickRangePreset.value = settings.quickRangePreset;

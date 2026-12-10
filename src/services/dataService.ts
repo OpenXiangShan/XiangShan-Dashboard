@@ -21,7 +21,15 @@ async function fetchJson(path: string, signal?: AbortSignal): Promise<unknown> {
 }
 
 export async function loadBranchList(tab: ChartConfig, signal?: AbortSignal) {
-  const payloadRaw = await fetchJson(`${tab.datasetRoot}/branch.json`, signal);
+  const path = `${tab.datasetRoot}/branch.json`;
+  const response = await fetch(path, { signal });
+  if (response.status === 404 && tab.supportsMetricSelector) {
+    return { default: "", branches: [] };
+  }
+  if (!response.ok) {
+    throw new Error(`failed to fetch ${path}: ${response.status}`);
+  }
+  const payloadRaw = await response.json();
   return assertBranchList(payloadRaw);
 }
 
