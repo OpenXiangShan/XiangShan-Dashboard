@@ -1,0 +1,146 @@
+{
+  "compress_3_trace": {
+    "ipc": 2.28322,
+    "commit_branch_mpki": 4.255707
+  },
+  "compress_4_trace": {
+    "ipc": 3.299327,
+    "commit_branch_mpki": 1.092784
+  },
+  "compress_6_trace": {
+    "ipc": 3.34896,
+    "commit_branch_mpki": 1.162588
+  },
+  "fp_12_trace": {
+    "ipc": 4.044903,
+    "commit_branch_mpki": 0.7242
+  },
+  "fp_1_trace": {
+    "ipc": 2.073666,
+    "commit_branch_mpki": 6.062323
+  },
+  "fp_4_trace": {
+    "ipc": 3.443356,
+    "commit_branch_mpki": 0.365933
+  },
+  "fp_5_trace": {
+    "ipc": 5.05561,
+    "commit_branch_mpki": 0.204
+  },
+  "fp_8_trace": {
+    "ipc": 2.502962,
+    "commit_branch_mpki": 5.971
+  },
+  "infra_0_trace": {
+    "ipc": 2.681944,
+    "commit_branch_mpki": 0.7122
+  },
+  "infra_10_trace": {
+    "ipc": 3.415007,
+    "commit_branch_mpki": 2.710878
+  },
+  "infra_13_trace": {
+    "ipc": 2.290161,
+    "commit_branch_mpki": 2.193119
+  },
+  "infra_5_trace": {
+    "ipc": 1.061286,
+    "commit_branch_mpki": 1.95805
+  },
+  "infra_9_trace": {
+    "ipc": 1.896214,
+    "commit_branch_mpki": 3.167757
+  },
+  "int_10_trace": {
+    "ipc": 2.997902,
+    "commit_branch_mpki": 1.193232
+  },
+  "int_12_trace": {
+    "ipc": 2.530481,
+    "commit_branch_mpki": 0.823539
+  },
+  "int_13_trace": {
+    "ipc": 3.640936,
+    "commit_branch_mpki": 0.575599
+  },
+  "int_14_trace": {
+    "ipc": 2.717723,
+    "commit_branch_mpki": 0.283753
+  },
+  "int_16_trace": {
+    "ipc": 1.705851,
+    "commit_branch_mpki": 5.982545
+  },
+  "int_22_trace": {
+    "ipc": 1.576703,
+    "commit_branch_mpki": 3.249346
+  },
+  "int_27_trace": {
+    "ipc": 4.36814,
+    "commit_branch_mpki": 0.472849
+  },
+  "int_2_trace": {
+    "ipc": 1.289669,
+    "commit_branch_mpki": 5.912391
+  },
+  "int_30_trace": {
+    "ipc": 2.184144,
+    "commit_branch_mpki": 5.530993
+  },
+  "int_32_trace": {
+    "ipc": 1.429762,
+    "commit_branch_mpki": 4.05078
+  },
+  "int_3_trace": {
+    "ipc": 2.888591,
+    "commit_branch_mpki": 0.967249
+  },
+  "int_7_trace": {
+    "ipc": 1.999951,
+    "commit_branch_mpki": 4.332645
+  },
+  "media_0_trace": {
+    "ipc": 2.622228,
+    "commit_branch_mpki": 0.771598
+  },
+  "media_1_trace": {
+    "ipc": 2.886599,
+    "commit_branch_mpki": 0.646998
+  },
+  "web_12_trace": {
+    "ipc": 1.507223,
+    "commit_branch_mpki": 3.288398
+  },
+  "web_15_trace": {
+    "ipc": 1.714124,
+    "commit_branch_mpki": 4.358443
+  },
+  "web_18_trace": {
+    "ipc": 2.466829,
+    "commit_branch_mpki": 1.408531
+  },
+  "web_1_trace": {
+    "ipc": 2.167695,
+    "commit_branch_mpki": 2.948871
+  },
+  "web_23_trace": {
+    "ipc": 1.672135,
+    "commit_branch_mpki": 1.664896
+  },
+  "web_4_trace": {
+    "ipc": 2.023031,
+    "commit_branch_mpki": 2.86547
+  },
+  "web_6_trace": {
+    "ipc": 2.046065,
+    "commit_branch_mpki": 3.85085
+  },
+  "web_9_trace": {
+    "ipc": 6.14165,
+    "commit_branch_mpki": 0.00725
+  },
+  "OVERALL": {
+    "ci_ipc": 2.62783,
+    "commit_branch_mpki": 2.450479
+  }
+}

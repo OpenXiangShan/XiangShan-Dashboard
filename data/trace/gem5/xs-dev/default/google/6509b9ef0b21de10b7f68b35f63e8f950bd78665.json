@@ -1,0 +1,202 @@
+{
+  "arizona-128": {
+    "ipc": 4.099835,
+    "commit_branch_mpki": 2.127395
+  },
+  "arizona-240": {
+    "ipc": 4.020194,
+    "commit_branch_mpki": 1.62168
+  },
+  "arizona-36": {
+    "ipc": 3.735419,
+    "commit_branch_mpki": 0.769923
+  },
+  "arizona-74": {
+    "ipc": 4.364757,
+    "commit_branch_mpki": 0.247776
+  },
+  "bravo.a-48": {
+    "ipc": 1.732711,
+    "commit_branch_mpki": 0.35297
+  },
+  "bravo.a-50": {
+    "ipc": 1.826783,
+    "commit_branch_mpki": 0.581596
+  },
+  "bravo.a-51": {
+    "ipc": 1.929107,
+    "commit_branch_mpki": 0.228906
+  },
+  "bravo.a-57": {
+    "ipc": 1.986548,
+    "commit_branch_mpki": 0.322186
+  },
+  "bravo.a-63": {
+    "ipc": 2.19114,
+    "commit_branch_mpki": 0.315213
+  },
+  "charlie-0": {
+    "ipc": 2.023755,
+    "commit_branch_mpki": 2.543581
+  },
+  "charlie-17": {
+    "ipc": 1.477494,
+    "commit_branch_mpki": 1.654014
+  },
+  "charlie-27": {
+    "ipc": 1.865727,
+    "commit_branch_mpki": 0.824288
+  },
+  "charlie-30": {
+    "ipc": 1.820123,
+    "commit_branch_mpki": 1.097342
+  },
+  "delta-0": {
+    "ipc": 1.817624,
+    "commit_branch_mpki": 0.442262
+  },
+  "delta-14": {
+    "ipc": 2.092044,
+    "commit_branch_mpki": 0.778298
+  },
+  "delta-8": {
+    "ipc": 1.759619,
+    "commit_branch_mpki": 1.079259
+  },
+  "merced-13": {
+    "ipc": 1.455705,
+    "commit_branch_mpki": 1.162347
+  },
+  "merced-16": {
+    "ipc": 2.030276,
+    "commit_branch_mpki": 1.263527
+  },
+  "merced-2": {
+    "ipc": 1.647949,
+    "commit_branch_mpki": 1.022071
+  },
+  "merced-9": {
+    "ipc": 1.815092,
+    "commit_branch_mpki": 1.263478
+  },
+  "sierra.a.1-47": {
+    "ipc": 2.190628,
+    "commit_branch_mpki": 0.992019
+  },
+  "sierra.a.1-5": {
+    "ipc": 2.333423,
+    "commit_branch_mpki": 0.824439
+  },
+  "sierra.a.1-66": {
+    "ipc": 2.32698,
+    "commit_branch_mpki": 0.972953
+  },
+  "sierra.a.3-10": {
+    "ipc": 2.514257,
+    "commit_branch_mpki": 0.503197
+  },
+  "sierra.a.3-14": {
+    "ipc": 2.593605,
+    "commit_branch_mpki": 0.416433
+  },
+  "sierra.a.3-48": {
+    "ipc": 2.381188,
+    "commit_branch_mpki": 0.688372
+  },
+  "sierra.a.3-70": {
+    "ipc": 2.786919,
+    "commit_branch_mpki": 0.344815
+  },
+  "sierra.a.4-16": {
+    "ipc": 2.266892,
+    "commit_branch_mpki": 0.854318
+  },
+  "sierra.a.4-29": {
+    "ipc": 2.206733,
+    "commit_branch_mpki": 0.890517
+  },
+  "sierra.a.4-55": {
+    "ipc": 2.281419,
+    "commit_branch_mpki": 0.803252
+  },
+  "sierra.a.4-59": {
+    "ipc": 2.305099,
+    "commit_branch_mpki": 0.71309
+  },
+  "sierra.a.4-80": {
+    "ipc": 2.284982,
+    "commit_branch_mpki": 0.817361
+  },
+  "tahoe-18": {
+    "ipc": 1.921601,
+    "commit_branch_mpki": 0.902333
+  },
+  "tahoe-25": {
+    "ipc": 1.503008,
+    "commit_branch_mpki": 0.460904
+  },
+  "tahoe-30": {
+    "ipc": 2.021678,
+    "commit_branch_mpki": 0.985124
+  },
+  "tahoe-7": {
+    "ipc": 2.32801,
+    "commit_branch_mpki": 0.92991
+  },
+  "tango-0": {
+    "ipc": 1.775598,
+    "commit_branch_mpki": 1.278508
+  },
+  "tango-12": {
+    "ipc": 2.254254,
+    "commit_branch_mpki": 0.893443
+  },
+  "tango-13": {
+    "ipc": 1.792394,
+    "commit_branch_mpki": 0.559924
+  },
+  "tango-16": {
+    "ipc": 1.659172,
+    "commit_branch_mpki": 1.429387
+  },
+  "tango-2": {
+    "ipc": 1.581891,
+    "commit_branch_mpki": 1.260918
+  },
+  "whiskey-0": {
+    "ipc": 1.88073,
+    "commit_branch_mpki": 0.745455
+  },
+  "whiskey-15": {
+    "ipc": 1.648042,
+    "commit_branch_mpki": 1.410611
+  },
+  "whiskey-4": {
+    "ipc": 1.805093,
+    "commit_branch_mpki": 1.074901
+  },
+  "whiskey-9": {
+    "ipc": 1.391542,
+    "commit_branch_mpki": 2.992897
+  },
+  "yankee-10": {
+    "ipc": 2.726943,
+    "commit_branch_mpki": 0.41978
+  },
+  "yankee-12": {
+    "ipc": 2.669483,
+    "commit_branch_mpki": 0.3448
+  },
+  "yankee-8": {
+    "ipc": 2.582944,
+    "commit_branch_mpki": 0.394214
+  },
+  "yankee-9": {
+    "ipc": 2.497731,
+    "commit_branch_mpki": 0.334375
+  },
+  "OVERALL": {
+    "ci_ipc": 2.237807,
+    "commit_branch_mpki": 0.898599
+  }
+}
