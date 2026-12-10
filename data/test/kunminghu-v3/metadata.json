@@ -1,4 +1,9 @@
 {
+  "48451246265": {
+    "hash": "9a65d57ba2a7b3dab3152485bdfb28a62542f54b",
+    "title": "feat(Bpu,Ftq): widen Bpu-Ftq enqueue interface to multiple prediction blocks (#6797)",
+    "date": 1796867234
+  },
   "48285828550": {
     "hash": "266718a739ffcc3472c3ecf0d9852ec35aa636aa",
     "title": "fix(missqueue): use parallel pipe registers for store conflict checks (#7176)",

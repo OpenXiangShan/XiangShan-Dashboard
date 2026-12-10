@@ -1,4 +1,49 @@
 {
+  "48458867948": {
+    "hash": "912bb8b8a1d7fde0c8fa546acc282ec7c051bd0f",
+    "title": "perf(bpu): Borrow committed fetch targets (#1489)",
+    "date": 1796870649
+  },
+  "48458867808": {
+    "hash": "912bb8b8a1d7fde0c8fa546acc282ec7c051bd0f",
+    "title": "perf(bpu): Borrow committed fetch targets (#1489)",
+    "date": 1796870649
+  },
+  "48458645863": {
+    "hash": "d3762af8d35106e3675fac025723f4f497303e71",
+    "title": "perf(bpu): Cache the MGSC block-address shift (#1492)",
+    "date": 1796870550
+  },
+  "48458645799": {
+    "hash": "d3762af8d35106e3675fac025723f4f497303e71",
+    "title": "perf(bpu): Cache the MGSC block-address shift (#1492)",
+    "date": 1796870550
+  },
+  "48458645695": {
+    "hash": "d3762af8d35106e3675fac025723f4f497303e71",
+    "title": "perf(bpu): Cache the MGSC block-address shift (#1492)",
+    "date": 1796870550
+  },
+  "48457502701": {
+    "hash": "50b6f34e60b4506b1037c50b8b2e80e4d464b335",
+    "title": "perf(cpu-o3): Skip disabled PerfCCT commit work (#1494)",
+    "date": 1796870038
+  },
+  "48454577744": {
+    "hash": "753f2212cd47dd01eebab92521ff8f8c4a90fc6f",
+    "title": "perf(bpu): Keep small MGSC index lists inline (#1496)",
+    "date": 1796868732
+  },
+  "48454577539": {
+    "hash": "753f2212cd47dd01eebab92521ff8f8c4a90fc6f",
+    "title": "perf(bpu): Keep small MGSC index lists inline (#1496)",
+    "date": 1796868732
+  },
+  "48454577146": {
+    "hash": "753f2212cd47dd01eebab92521ff8f8c4a90fc6f",
+    "title": "perf(bpu): Keep small MGSC index lists inline (#1496)",
+    "date": 1796868732
+  },
   "48289186355": {
     "hash": "b078ffd2ba011edef602837adf1d51f11f9ffaad",
     "title": "cpu-o3: Submit committed Matrix commands to the CUTE backend (#1370)",
