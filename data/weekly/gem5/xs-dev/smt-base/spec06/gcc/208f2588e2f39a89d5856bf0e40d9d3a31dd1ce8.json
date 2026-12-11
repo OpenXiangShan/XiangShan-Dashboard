@@ -1,0 +1,89 @@
+{
+  "perlbench": {
+    "score": 18.315
+  },
+  "bzip2": {
+    "score": 11.017
+  },
+  "gcc": {
+    "score": 22.183
+  },
+  "mcf": {
+    "score": 30.855
+  },
+  "gobmk": {
+    "score": 19.176
+  },
+  "hmmer": {
+    "score": 17.401
+  },
+  "sjeng": {
+    "score": 16.24
+  },
+  "libquantum": {
+    "score": 56.016
+  },
+  "h264ref": {
+    "score": 25.083
+  },
+  "omnetpp": {
+    "score": 23.768
+  },
+  "astar": {
+    "score": 14.388
+  },
+  "xalancbmk": {
+    "score": 36.301
+  },
+  "bwaves": {
+    "score": 40.215
+  },
+  "gamess": {
+    "score": 21.282
+  },
+  "milc": {
+    "score": 30.27
+  },
+  "zeusmp": {
+    "score": 26.898
+  },
+  "gromacs": {
+    "score": 19.656
+  },
+  "cactusADM": {
+    "score": 21.89
+  },
+  "leslie3d": {
+    "score": 30.442
+  },
+  "namd": {
+    "score": 14.132
+  },
+  "dealII": {
+    "score": 33.556
+  },
+  "soplex": {
+    "score": 30.168
+  },
+  "povray": {
+    "score": 25.509
+  },
+  "calculix": {
+    "score": 6.707
+  },
+  "GemsFDTD": {
+    "score": 28.025
+  },
+  "tonto": {
+    "score": 16.747
+  },
+  "lbm": {
+    "score": 38.967
+  },
+  "wrf": {
+    "score": 21.176
+  },
+  "sphinx3": {
+    "score": 21.029
+  }
+}
