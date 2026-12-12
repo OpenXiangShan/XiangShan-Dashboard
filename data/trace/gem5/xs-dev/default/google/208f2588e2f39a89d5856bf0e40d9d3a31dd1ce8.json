@@ -2,7 +2,7 @@
   "OVERALL": {
     "ipc": 2.133648,
     "cpi": 0.481413,
-    "host_kips": 36.609278,
+    "host_kips": 72.711201,
     "branch_mpki": 0.821997,
     "commit_branch_mpki": 0.833661,
     "cond_mpki": 0.766682,
@@ -30,7 +30,7 @@
   "arizona": {
     "ipc": 3.957355,
     "cpi": 0.252694,
-    "host_kips": 34.811098,
+    "host_kips": 83.745909,
     "branch_mpki": 1.48453,
     "commit_branch_mpki": 1.485719,
     "cond_mpki": 1.456003,
@@ -57,7 +57,7 @@
   "bravo.a": {
     "ipc": 1.937816,
     "cpi": 0.516045,
-    "host_kips": 28.641127,
+    "host_kips": 78.322,
     "branch_mpki": 0.336818,
     "commit_branch_mpki": 0.343121,
     "cond_mpki": 0.306979,
@@ -84,7 +84,7 @@
   "charlie": {
     "ipc": 1.69641,
     "cpi": 0.58948,
-    "host_kips": 41.676556,
+    "host_kips": 62.269694,
     "branch_mpki": 1.078863,
     "commit_branch_mpki": 1.087848,
     "cond_mpki": 0.964947,
@@ -111,7 +111,7 @@
   "delta": {
     "ipc": 1.902351,
     "cpi": 0.525665,
-    "host_kips": 30.753283,
+    "host_kips": 54.768725,
     "branch_mpki": 0.838051,
     "commit_branch_mpki": 0.859954,
     "cond_mpki": 0.73225,
@@ -138,7 +138,7 @@
   "merced": {
     "ipc": 1.58851,
     "cpi": 0.629521,
-    "host_kips": 27.343508,
+    "host_kips": 63.285909,
     "branch_mpki": 1.102249,
     "commit_branch_mpki": 1.116682,
     "cond_mpki": 1.060744,
@@ -165,7 +165,7 @@
   "sierra.a.1": {
     "ipc": 2.314733,
     "cpi": 0.432015,
-    "host_kips": 41.335836,
+    "host_kips": 83.18252,
     "branch_mpki": 0.808053,
     "commit_branch_mpki": 0.821474,
     "cond_mpki": 0.747402,
@@ -192,7 +192,7 @@
   "sierra.a.3": {
     "ipc": 2.581282,
     "cpi": 0.387404,
-    "host_kips": 58.144734,
+    "host_kips": 88.099261,
     "branch_mpki": 0.41711,
     "commit_branch_mpki": 0.428693,
     "cond_mpki": 0.377052,
@@ -219,7 +219,7 @@
   "sierra.a.4": {
     "ipc": 2.318687,
     "cpi": 0.431279,
-    "host_kips": 39.739038,
+    "host_kips": 65.570913,
     "branch_mpki": 0.729575,
     "commit_branch_mpki": 0.748436,
     "cond_mpki": 0.658999,
@@ -246,7 +246,7 @@
   "tahoe": {
     "ipc": 1.977562,
     "cpi": 0.505673,
-    "host_kips": 26.869374,
+    "host_kips": 74.121478,
     "branch_mpki": 0.889593,
     "commit_branch_mpki": 0.902287,
     "cond_mpki": 0.836812,
@@ -273,7 +273,7 @@
   "tango": {
     "ipc": 1.779517,
     "cpi": 0.56195,
-    "host_kips": 33.3433,
+    "host_kips": 66.560556,
     "branch_mpki": 0.754603,
     "commit_branch_mpki": 0.766314,
     "cond_mpki": 0.717385,
@@ -300,7 +300,7 @@
   "whiskey": {
     "ipc": 1.778204,
     "cpi": 0.562365,
-    "host_kips": 38.032032,
+    "host_kips": 72.080593,
     "branch_mpki": 1.077303,
     "commit_branch_mpki": 1.093515,
     "cond_mpki": 1.022798,
@@ -327,7 +327,7 @@
   "yankee": {
     "ipc": 2.611868,
     "cpi": 0.382868,
-    "host_kips": 38.621446,
+    "host_kips": 80.526855,
     "branch_mpki": 0.347214,
     "commit_branch_mpki": 0.349891,
     "cond_mpki": 0.318816,

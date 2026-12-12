@@ -2,7 +2,7 @@
   "OVERALL": {
     "ipc": 2.359598,
     "cpi": 0.449764,
-    "host_kips": 74.390834,
+    "host_kips": 49.48995,
     "branch_mpki": 2.50309,
     "commit_branch_mpki": 2.526925,
     "cond_mpki": 2.28648,
@@ -30,7 +30,7 @@
   "CATEGORY(compress)": {
     "ipc": 3.19402,
     "cpi": 0.315926,
-    "host_kips": 83.969753,
+    "host_kips": 54.039206,
     "branch_mpki": 1.518256,
     "commit_branch_mpki": 1.551179,
     "cond_mpki": 1.487158,
@@ -57,7 +57,7 @@
   "CATEGORY(fp)": {
     "ipc": 2.980338,
     "cpi": 0.348799,
-    "host_kips": 80.66469,
+    "host_kips": 61.271244,
     "branch_mpki": 2.604664,
     "commit_branch_mpki": 2.605478,
     "cond_mpki": 2.504195,
@@ -84,7 +84,7 @@
   "CATEGORY(infra)": {
     "ipc": 2.404011,
     "cpi": 0.437239,
-    "host_kips": 72.679672,
+    "host_kips": 44.442692,
     "branch_mpki": 1.523928,
     "commit_branch_mpki": 1.532208,
     "cond_mpki": 1.439827,
@@ -111,7 +111,7 @@
   "CATEGORY(int)": {
     "ipc": 2.292841,
     "cpi": 0.459809,
-    "host_kips": 72.364139,
+    "host_kips": 47.710064,
     "branch_mpki": 2.918159,
     "commit_branch_mpki": 2.941061,
     "cond_mpki": 2.678505,
@@ -138,7 +138,7 @@
   "CATEGORY(media)": {
     "ipc": 2.706207,
     "cpi": 0.370117,
-    "host_kips": 102.078734,
+    "host_kips": 71.382178,
     "branch_mpki": 0.677924,
     "commit_branch_mpki": 0.686424,
     "cond_mpki": 0.579924,
@@ -165,7 +165,7 @@
   "CATEGORY(web)": {
     "ipc": 1.911429,
     "cpi": 0.550978,
-    "host_kips": 67.742732,
+    "host_kips": 44.017289,
     "branch_mpki": 3.044103,
     "commit_branch_mpki": 3.090797,
     "cond_mpki": 2.640877,
@@ -192,7 +192,7 @@
   "compress_0_trace": {
     "ipc": 3.170117,
     "cpi": 0.315446,
-    "host_kips": 64.238479,
+    "host_kips": 53.712445,
     "branch_mpki": 1.754549,
     "commit_branch_mpki": 1.755266,
     "cond_mpki": 1.751516,
@@ -219,7 +219,7 @@
   "compress_1_trace": {
     "ipc": 3.438345,
     "cpi": 0.290838,
-    "host_kips": 83.655909,
+    "host_kips": 52.298447,
     "branch_mpki": 1.004981,
     "commit_branch_mpki": 1.009075,
     "cond_mpki": 0.979704,
@@ -246,7 +246,7 @@
   "compress_2_trace": {
     "ipc": 3.458016,
     "cpi": 0.289183,
-    "host_kips": 83.057012,
+    "host_kips": 74.411132,
     "branch_mpki": 0.835645,
     "commit_branch_mpki": 0.874546,
     "cond_mpki": 0.798415,
@@ -273,7 +273,7 @@
   "compress_3_trace": {
     "ipc": 2.288992,
     "cpi": 0.436873,
-    "host_kips": 42.063577,
+    "host_kips": 59.792112,
     "branch_mpki": 4.25583,
     "commit_branch_mpki": 4.2592,
     "cond_mpki": 4.254615,
@@ -300,7 +300,7 @@
   "compress_4_trace": {
     "ipc": 3.330418,
     "cpi": 0.300263,
-    "host_kips": 107.266093,
+    "host_kips": 52.583193,
     "branch_mpki": 1.04824,
     "commit_branch_mpki": 1.117815,
     "cond_mpki": 0.991117,
@@ -327,7 +327,7 @@
   "compress_5_trace": {
     "ipc": 3.323944,
     "cpi": 0.300847,
-    "host_kips": 103.066128,
+    "host_kips": 53.445678,
     "branch_mpki": 1.071517,
     "commit_branch_mpki": 1.1396,
     "cond_mpki": 1.019405,
@@ -354,7 +354,7 @@
   "compress_6_trace": {
     "ipc": 3.316714,
     "cpi": 0.301503,
-    "host_kips": 103.666154,
+    "host_kips": 49.44204,
     "branch_mpki": 1.060773,
     "commit_branch_mpki": 1.13539,
     "cond_mpki": 1.008802,
@@ -381,7 +381,7 @@
   "compress_7_trace": {
     "ipc": 3.41936,
     "cpi": 0.292452,
-    "host_kips": 84.74467,
+    "host_kips": 36.628597,
     "branch_mpki": 1.114508,
     "commit_branch_mpki": 1.118538,
     "cond_mpki": 1.093692,
@@ -408,7 +408,7 @@
   "fp_0_trace": {
     "ipc": 4.055622,
     "cpi": 0.246571,
-    "host_kips": 115.49133,
+    "host_kips": 94.69108,
     "branch_mpki": 1.626665,
     "commit_branch_mpki": 1.626732,
     "cond_mpki": 1.626665,
@@ -435,7 +435,7 @@
   "fp_10_trace": {
     "ipc": 3.515444,
     "cpi": 0.284459,
-    "host_kips": 73.643111,
+    "host_kips": 81.799575,
     "branch_mpki": 1.11815,
     "commit_branch_mpki": 1.1185,
     "cond_mpki": 1.11815,
@@ -462,7 +462,7 @@
   "fp_11_trace": {
     "ipc": 3.376939,
     "cpi": 0.296126,
-    "host_kips": 56.541912,
+    "host_kips": 51.546405,
     "branch_mpki": 0.3437,
     "commit_branch_mpki": 0.34385,
     "cond_mpki": 0.3437,
@@ -489,7 +489,7 @@
   "fp_12_trace": {
     "ipc": 4.044903,
     "cpi": 0.247225,
-    "host_kips": 85.881141,
+    "host_kips": 83.063377,
     "branch_mpki": 0.7241,
     "commit_branch_mpki": 0.7242,
     "cond_mpki": 0.72405,
@@ -516,7 +516,7 @@
   "fp_13_trace": {
     "ipc": 2.008625,
     "cpi": 0.497853,
-    "host_kips": 38.695962,
+    "host_kips": 32.627505,
     "branch_mpki": 8.697097,
     "commit_branch_mpki": 8.697447,
     "cond_mpki": 8.697097,
@@ -543,7 +543,7 @@
   "fp_1_trace": {
     "ipc": 2.079092,
     "cpi": 0.480979,
-    "host_kips": 76.92715,
+    "host_kips": 49.719994,
     "branch_mpki": 6.02839,
     "commit_branch_mpki": 6.02859,
     "cond_mpki": 6.02839,
@@ -570,7 +570,7 @@
   "fp_2_trace": {
     "ipc": 3.285504,
     "cpi": 0.304367,
-    "host_kips": 114.207599,
+    "host_kips": 87.194245,
     "branch_mpki": 1.336064,
     "commit_branch_mpki": 1.336198,
     "cond_mpki": 1.336064,
@@ -597,7 +597,7 @@
   "fp_3_trace": {
     "ipc": 2.624027,
     "cpi": 0.381094,
-    "host_kips": 117.545851,
+    "host_kips": 91.636789,
     "branch_mpki": 1.671664,
     "commit_branch_mpki": 1.672864,
     "cond_mpki": 1.671597,
@@ -624,7 +624,7 @@
   "fp_4_trace": {
     "ipc": 3.462362,
     "cpi": 0.28882,
-    "host_kips": 103.60565,
+    "host_kips": 76.316591,
     "branch_mpki": 0.366066,
     "commit_branch_mpki": 0.367266,
     "cond_mpki": 0.365266,
@@ -651,7 +651,7 @@
   "fp_5_trace": {
     "ipc": 5.038752,
     "cpi": 0.198462,
-    "host_kips": 123.137582,
+    "host_kips": 59.633866,
     "branch_mpki": 0.2031,
     "commit_branch_mpki": 0.2032,
     "cond_mpki": 0.2031,
@@ -678,7 +678,7 @@
   "fp_6_trace": {
     "ipc": 2.884967,
     "cpi": 0.346624,
-    "host_kips": 74.721692,
+    "host_kips": 64.34802,
     "branch_mpki": 1.2219,
     "commit_branch_mpki": 1.22205,
     "cond_mpki": 1.2219,
@@ -705,7 +705,7 @@
   "fp_7_trace": {
     "ipc": 2.610981,
     "cpi": 0.382998,
-    "host_kips": 56.017724,
+    "host_kips": 36.987735,
     "branch_mpki": 2.159649,
     "commit_branch_mpki": 2.162749,
     "cond_mpki": 0.7576,
@@ -732,7 +732,7 @@
   "fp_8_trace": {
     "ipc": 2.491249,
     "cpi": 0.401405,
-    "host_kips": 51.822869,
+    "host_kips": 26.64748,
     "branch_mpki": 5.96555,
     "commit_branch_mpki": 5.9661,
     "cond_mpki": 5.96555,
@@ -759,7 +759,7 @@
   "fp_9_trace": {
     "ipc": 1.900411,
     "cpi": 0.526202,
-    "host_kips": 41.06609,
+    "host_kips": 21.58476,
     "branch_mpki": 5.003198,
     "commit_branch_mpki": 5.006948,
     "cond_mpki": 4.999598,
@@ -786,7 +786,7 @@
   "infra_0_trace": {
     "ipc": 2.792383,
     "cpi": 0.358117,
-    "host_kips": 88.237925,
+    "host_kips": 39.835099,
     "branch_mpki": 0.70755,
     "commit_branch_mpki": 0.7091,
     "cond_mpki": 0.54935,
@@ -813,7 +813,7 @@
   "infra_10_trace": {
     "ipc": 3.411968,
     "cpi": 0.293086,
-    "host_kips": 103.532625,
+    "host_kips": 20.36048,
     "branch_mpki": 2.726597,
     "commit_branch_mpki": 2.727037,
     "cond_mpki": 2.726477,
@@ -840,7 +840,7 @@
   "infra_11_trace": {
     "ipc": 1.793125,
     "cpi": 0.557685,
-    "host_kips": 85.537435,
+    "host_kips": 53.957279,
     "branch_mpki": 1.309999,
     "commit_branch_mpki": 1.328439,
     "cond_mpki": 1.099279,
@@ -867,7 +867,7 @@
   "infra_12_trace": {
     "ipc": 1.865137,
     "cpi": 0.536154,
-    "host_kips": 73.236542,
+    "host_kips": 49.073543,
     "branch_mpki": 1.236239,
     "commit_branch_mpki": 1.257439,
     "cond_mpki": 1.011719,
@@ -894,7 +894,7 @@
   "infra_13_trace": {
     "ipc": 2.275593,
     "cpi": 0.439446,
-    "host_kips": 77.382685,
+    "host_kips": 50.369762,
     "branch_mpki": 2.175598,
     "commit_branch_mpki": 2.186158,
     "cond_mpki": 2.106598,
@@ -921,7 +921,7 @@
   "infra_14_trace": {
     "ipc": 3.421315,
     "cpi": 0.292285,
-    "host_kips": 75.17671,
+    "host_kips": 49.257231,
     "branch_mpki": 2.703398,
     "commit_branch_mpki": 2.703798,
     "cond_mpki": 2.703318,
@@ -948,7 +948,7 @@
   "infra_15_trace": {
     "ipc": 2.800678,
     "cpi": 0.357056,
-    "host_kips": 61.172587,
+    "host_kips": 33.490982,
     "branch_mpki": 4.545838,
     "commit_branch_mpki": 4.546318,
     "cond_mpki": 4.545518,
@@ -975,7 +975,7 @@
   "infra_1_trace": {
     "ipc": 2.712345,
     "cpi": 0.368685,
-    "host_kips": 76.641363,
+    "host_kips": 73.84738,
     "branch_mpki": 0.257834,
     "commit_branch_mpki": 0.291856,
     "cond_mpki": 0.227569,
@@ -1002,7 +1002,7 @@
   "infra_2_trace": {
     "ipc": 2.273852,
     "cpi": 0.439782,
-    "host_kips": 29.609344,
+    "host_kips": 31.06936,
     "branch_mpki": 0.433805,
     "commit_branch_mpki": 0.461189,
     "cond_mpki": 0.428758,
@@ -1029,7 +1029,7 @@
   "infra_3_trace": {
     "ipc": 3.189057,
     "cpi": 0.313572,
-    "host_kips": 93.161943,
+    "host_kips": 92.854849,
     "branch_mpki": 0.51945,
     "commit_branch_mpki": 0.5201,
     "cond_mpki": 0.3948,
@@ -1056,7 +1056,7 @@
   "infra_4_trace": {
     "ipc": 2.207833,
     "cpi": 0.452933,
-    "host_kips": 88.628942,
+    "host_kips": 43.277881,
     "branch_mpki": 1.448649,
     "commit_branch_mpki": 1.449699,
     "cond_mpki": 1.07925,
@@ -1083,7 +1083,7 @@
   "infra_5_trace": {
     "ipc": 1.050273,
     "cpi": 0.952133,
-    "host_kips": 49.604397,
+    "host_kips": 23.487683,
     "branch_mpki": 1.9428,
     "commit_branch_mpki": 1.9445,
     "cond_mpki": 1.94205,
@@ -1110,7 +1110,7 @@
   "infra_6_trace": {
     "ipc": 3.01037,
     "cpi": 0.332185,
-    "host_kips": 68.192034,
+    "host_kips": 58.367904,
     "branch_mpki": 0.811084,
     "commit_branch_mpki": 0.824681,
     "cond_mpki": 0.658793,
@@ -1137,7 +1137,7 @@
   "infra_7_trace": {
     "ipc": 2.163288,
     "cpi": 0.462259,
-    "host_kips": 75.881128,
+    "host_kips": 34.0026,
     "branch_mpki": 0.4038,
     "commit_branch_mpki": 0.4039,
     "cond_mpki": 0.40375,
@@ -1164,7 +1164,7 @@
   "infra_8_trace": {
     "ipc": 3.159914,
     "cpi": 0.316464,
-    "host_kips": 70.035382,
+    "host_kips": 34.746359,
     "branch_mpki": 0.00785,
     "commit_branch_mpki": 0.008,
     "cond_mpki": 0.00785,
@@ -1191,7 +1191,7 @@
   "infra_9_trace": {
     "ipc": 1.908458,
     "cpi": 0.523983,
-    "host_kips": 46.843715,
+    "host_kips": 23.084686,
     "branch_mpki": 3.152357,
     "commit_branch_mpki": 3.153117,
     "cond_mpki": 3.152157,
@@ -1218,7 +1218,7 @@
   "int_0_trace": {
     "ipc": 2.100152,
     "cpi": 0.476156,
-    "host_kips": 65.759236,
+    "host_kips": 29.43906,
     "branch_mpki": 2.921648,
     "commit_branch_mpki": 2.926498,
     "cond_mpki": 2.921298,
@@ -1245,7 +1245,7 @@
   "int_10_trace": {
     "ipc": 2.998899,
     "cpi": 0.333456,
-    "host_kips": 55.356724,
+    "host_kips": 21.861922,
     "branch_mpki": 1.187466,
     "commit_branch_mpki": 1.187999,
     "cond_mpki": 0.415366,
@@ -1272,7 +1272,7 @@
   "int_11_trace": {
     "ipc": 2.703748,
     "cpi": 0.369857,
-    "host_kips": 95.963221,
+    "host_kips": 55.082297,
     "branch_mpki": 4.020064,
     "commit_branch_mpki": 4.020864,
     "cond_mpki": 4.020064,
@@ -1299,7 +1299,7 @@
   "int_12_trace": {
     "ipc": 2.577951,
     "cpi": 0.387905,
-    "host_kips": 106.073771,
+    "host_kips": 71.307513,
     "branch_mpki": 0.656305,
     "commit_branch_mpki": 0.813806,
     "cond_mpki": 0.51207,
@@ -1326,7 +1326,7 @@
   "int_13_trace": {
     "ipc": 3.630827,
     "cpi": 0.275419,
-    "host_kips": 129.794425,
+    "host_kips": 87.688631,
     "branch_mpki": 0.596149,
     "commit_branch_mpki": 0.596649,
     "cond_mpki": 0.3937,
@@ -1353,7 +1353,7 @@
   "int_14_trace": {
     "ipc": 2.736152,
     "cpi": 0.365477,
-    "host_kips": 91.06966,
+    "host_kips": 60.975024,
     "branch_mpki": 0.262853,
     "commit_branch_mpki": 0.284903,
     "cond_mpki": 0.214702,
@@ -1380,7 +1380,7 @@
   "int_15_trace": {
     "ipc": 2.47437,
     "cpi": 0.404143,
-    "host_kips": 75.101008,
+    "host_kips": 39.723608,
     "branch_mpki": 0.911227,
     "commit_branch_mpki": 0.914512,
     "cond_mpki": 0.499113,
@@ -1407,7 +1407,7 @@
   "int_16_trace": {
     "ipc": 1.707448,
     "cpi": 0.585669,
-    "host_kips": 51.330791,
+    "host_kips": 43.620537,
     "branch_mpki": 5.945645,
     "commit_branch_mpki": 5.978595,
     "cond_mpki": 5.270696,
@@ -1434,7 +1434,7 @@
   "int_17_trace": {
     "ipc": 1.90995,
     "cpi": 0.523574,
-    "host_kips": 50.08888,
+    "host_kips": 36.721484,
     "branch_mpki": 4.540102,
     "commit_branch_mpki": 4.559153,
     "cond_mpki": 3.795902,
@@ -1461,7 +1461,7 @@
   "int_18_trace": {
     "ipc": 2.490728,
     "cpi": 0.401489,
-    "host_kips": 48.408404,
+    "host_kips": 55.47062,
     "branch_mpki": 0.493852,
     "commit_branch_mpki": 0.503602,
     "cond_mpki": 0.487152,
@@ -1488,7 +1488,7 @@
   "int_19_trace": {
     "ipc": 2.62307,
     "cpi": 0.381233,
-    "host_kips": 52.570768,
+    "host_kips": 65.289142,
     "branch_mpki": 1.028399,
     "commit_branch_mpki": 1.028949,
     "cond_mpki": 0.742299,
@@ -1515,7 +1515,7 @@
   "int_1_trace": {
     "ipc": 1.292466,
     "cpi": 0.773715,
-    "host_kips": 52.068939,
+    "host_kips": 26.104243,
     "branch_mpki": 6.086192,
     "commit_branch_mpki": 6.116592,
     "cond_mpki": 6.086192,
@@ -1542,7 +1542,7 @@
   "int_20_trace": {
     "ipc": 2.212798,
     "cpi": 0.451917,
-    "host_kips": 70.994197,
+    "host_kips": 51.019571,
     "branch_mpki": 2.373065,
     "commit_branch_mpki": 2.385965,
     "cond_mpki": 1.976365,
@@ -1569,7 +1569,7 @@
   "int_21_trace": {
     "ipc": 1.244246,
     "cpi": 0.803699,
-    "host_kips": 35.893153,
+    "host_kips": 21.30813,
     "branch_mpki": 14.070533,
     "commit_branch_mpki": 14.070983,
     "cond_mpki": 14.070533,
@@ -1596,7 +1596,7 @@
   "int_22_trace": {
     "ipc": 1.568431,
     "cpi": 0.63758,
-    "host_kips": 36.349799,
+    "host_kips": 15.769158,
     "branch_mpki": 3.236296,
     "commit_branch_mpki": 3.236696,
     "cond_mpki": 3.236296,
@@ -1623,7 +1623,7 @@
   "int_23_trace": {
     "ipc": 1.670865,
     "cpi": 0.598492,
-    "host_kips": 58.967533,
+    "host_kips": 24.457375,
     "branch_mpki": 1.945498,
     "commit_branch_mpki": 1.945948,
     "cond_mpki": 1.743248,
@@ -1650,7 +1650,7 @@
   "int_24_trace": {
     "ipc": 2.356573,
     "cpi": 0.424345,
-    "host_kips": 65.32966,
+    "host_kips": 31.037139,
     "branch_mpki": 0.3807,
     "commit_branch_mpki": 0.38245,
     "cond_mpki": 0.2406,
@@ -1677,7 +1677,7 @@
   "int_25_trace": {
     "ipc": 3.726391,
     "cpi": 0.268356,
-    "host_kips": 79.586128,
+    "host_kips": 26.906304,
     "branch_mpki": 1.3331,
     "commit_branch_mpki": 1.3362,
     "cond_mpki": 1.3213,
@@ -1704,7 +1704,7 @@
   "int_26_trace": {
     "ipc": 4.065808,
     "cpi": 0.245954,
-    "host_kips": 100.6341,
+    "host_kips": 71.111186,
     "branch_mpki": 0.832249,
     "commit_branch_mpki": 0.838949,
     "cond_mpki": 0.688349,
@@ -1731,7 +1731,7 @@
   "int_27_trace": {
     "ipc": 4.383881,
     "cpi": 0.228108,
-    "host_kips": 67.895665,
+    "host_kips": 112.600079,
     "branch_mpki": 0.463999,
     "commit_branch_mpki": 0.470199,
     "cond_mpki": 0.398649,
@@ -1758,7 +1758,7 @@
   "int_28_trace": {
     "ipc": 2.831014,
     "cpi": 0.35323,
-    "host_kips": 106.763578,
+    "host_kips": 58.604685,
     "branch_mpki": 1.866698,
     "commit_branch_mpki": 1.870398,
     "cond_mpki": 1.857848,
@@ -1785,7 +1785,7 @@
   "int_29_trace": {
     "ipc": 2.201876,
     "cpi": 0.454158,
-    "host_kips": 88.73517,
+    "host_kips": 53.99865,
     "branch_mpki": 5.529744,
     "commit_branch_mpki": 5.537544,
     "cond_mpki": 5.529744,
@@ -1812,7 +1812,7 @@
   "int_2_trace": {
     "ipc": 1.290634,
     "cpi": 0.774813,
-    "host_kips": 69.076776,
+    "host_kips": 21.333213,
     "branch_mpki": 5.958058,
     "commit_branch_mpki": 5.991325,
     "cond_mpki": 5.958058,
@@ -1839,7 +1839,7 @@
   "int_30_trace": {
     "ipc": 2.185063,
     "cpi": 0.457653,
-    "host_kips": 81.096501,
+    "host_kips": 50.399463,
     "branch_mpki": 5.469945,
     "commit_branch_mpki": 5.478495,
     "cond_mpki": 5.469945,
@@ -1866,7 +1866,7 @@
   "int_31_trace": {
     "ipc": 3.27162,
     "cpi": 0.305659,
-    "host_kips": 103.130104,
+    "host_kips": 92.954178,
     "branch_mpki": 0.793249,
     "commit_branch_mpki": 0.793299,
     "cond_mpki": 0.793249,
@@ -1889,7 +1889,7 @@
   "int_32_trace": {
     "ipc": 1.422893,
     "cpi": 0.702794,
-    "host_kips": 52.735055,
+    "host_kips": 50.801299,
     "branch_mpki": 4.051144,
     "commit_branch_mpki": 4.051907,
     "cond_mpki": 3.350835,
@@ -1916,7 +1916,7 @@
   "int_33_trace": {
     "ipc": 1.852152,
     "cpi": 0.539913,
-    "host_kips": 55.989927,
+    "host_kips": 53.398601,
     "branch_mpki": 4.318543,
     "commit_branch_mpki": 4.326125,
     "cond_mpki": 3.841635,
@@ -1943,7 +1943,7 @@
   "int_34_trace": {
     "ipc": 2.824122,
     "cpi": 0.354092,
-    "host_kips": 61.016615,
+    "host_kips": 43.870289,
     "branch_mpki": 1.736448,
     "commit_branch_mpki": 1.736848,
     "cond_mpki": 1.667448,
@@ -1970,7 +1970,7 @@
   "int_35_trace": {
     "ipc": 2.561104,
     "cpi": 0.390457,
-    "host_kips": 95.579551,
+    "host_kips": 68.175692,
     "branch_mpki": 1.633948,
     "commit_branch_mpki": 1.634998,
     "cond_mpki": 1.591648,
@@ -1997,7 +1997,7 @@
   "int_36_trace": {
     "ipc": 1.3375,
     "cpi": 0.747663,
-    "host_kips": 46.446607,
+    "host_kips": 24.846999,
     "branch_mpki": 4.265842,
     "commit_branch_mpki": 4.624572,
     "cond_mpki": 2.920095,
@@ -2024,7 +2024,7 @@
   "int_3_trace": {
     "ipc": 2.889001,
     "cpi": 0.34614,
-    "host_kips": 102.009665,
+    "host_kips": 34.425804,
     "branch_mpki": 0.957899,
     "commit_branch_mpki": 0.959649,
     "cond_mpki": 0.64925,
@@ -2051,7 +2051,7 @@
   "int_4_trace": {
     "ipc": 2.079053,
     "cpi": 0.480988,
-    "host_kips": 82.085602,
+    "host_kips": 31.190037,
     "branch_mpki": 2.984317,
     "commit_branch_mpki": 3.049818,
     "cond_mpki": 2.770749,
@@ -2078,7 +2078,7 @@
   "int_5_trace": {
     "ipc": 3.192948,
     "cpi": 0.31319,
-    "host_kips": 101.536756,
+    "host_kips": 44.406362,
     "branch_mpki": 1.392864,
     "commit_branch_mpki": 1.392931,
     "cond_mpki": 1.392864,
@@ -2105,7 +2105,7 @@
   "int_6_trace": {
     "ipc": 2.9586,
     "cpi": 0.337998,
-    "host_kips": 80.381662,
+    "host_kips": 21.788423,
     "branch_mpki": 1.333065,
     "commit_branch_mpki": 1.333131,
     "cond_mpki": 1.333065,
@@ -2132,7 +2132,7 @@
   "int_7_trace": {
     "ipc": 1.992578,
     "cpi": 0.501862,
-    "host_kips": 52.271246,
+    "host_kips": 47.266854,
     "branch_mpki": 4.330695,
     "commit_branch_mpki": 4.348595,
     "cond_mpki": 3.938895,
@@ -2159,7 +2159,7 @@
   "int_8_trace": {
     "ipc": 1.983705,
     "cpi": 0.504107,
-    "host_kips": 41.807816,
+    "host_kips": 58.324409,
     "branch_mpki": 4.204145,
     "commit_branch_mpki": 4.216945,
     "cond_mpki": 3.723846,
@@ -2186,7 +2186,7 @@
   "int_9_trace": {
     "ipc": 1.9544,
     "cpi": 0.511666,
-    "host_kips": 67.57446,
+    "host_kips": 61.994399,
     "branch_mpki": 3.859947,
     "commit_branch_mpki": 3.873147,
     "cond_mpki": 3.281598,
@@ -2213,7 +2213,7 @@
   "media_0_trace": {
     "ipc": 2.564305,
     "cpi": 0.389969,
-    "host_kips": 99.661351,
+    "host_kips": 82.068281,
     "branch_mpki": 0.762998,
     "commit_branch_mpki": 0.772298,
     "cond_mpki": 0.621699,
@@ -2240,7 +2240,7 @@
   "media_1_trace": {
     "ipc": 2.899938,
     "cpi": 0.344835,
-    "host_kips": 120.65666,
+    "host_kips": 81.400277,
     "branch_mpki": 0.632298,
     "commit_branch_mpki": 0.641098,
     "cond_mpki": 0.534299,
@@ -2267,7 +2267,7 @@
   "media_2_trace": {
     "ipc": 2.824894,
     "cpi": 0.353996,
-    "host_kips": 95.822317,
+    "host_kips": 49.072613,
     "branch_mpki": 0.355499,
     "commit_branch_mpki": 0.358199,
     "cond_mpki": 0.354999,
@@ -2294,7 +2294,7 @@
   "media_3_trace": {
     "ipc": 2.553193,
     "cpi": 0.391666,
-    "host_kips": 92.174606,
+    "host_kips": 72.987541,
     "branch_mpki": 0.960898,
     "commit_branch_mpki": 0.974098,
     "cond_mpki": 0.808698,
@@ -2321,7 +2321,7 @@
   "web_0_trace": {
     "ipc": 1.315242,
     "cpi": 0.760316,
-    "host_kips": 33.11271,
+    "host_kips": 41.320936,
     "branch_mpki": 0.590057,
     "commit_branch_mpki": 0.650058,
     "cond_mpki": 0.575507,
@@ -2348,7 +2348,7 @@
   "web_10_trace": {
     "ipc": 1.963204,
     "cpi": 0.509371,
-    "host_kips": 66.11936,
+    "host_kips": 55.038208,
     "branch_mpki": 1.940421,
     "commit_branch_mpki": 2.077122,
     "cond_mpki": 1.792819,
@@ -2375,7 +2375,7 @@
   "web_11_trace": {
     "ipc": 0.850343,
     "cpi": 1.175996,
-    "host_kips": 22.303693,
+    "host_kips": 31.906534,
     "branch_mpki": 6.141127,
     "commit_branch_mpki": 6.268909,
     "cond_mpki": 4.889705,
@@ -2402,7 +2402,7 @@
   "web_12_trace": {
     "ipc": 1.51834,
     "cpi": 0.658614,
-    "host_kips": 75.037559,
+    "host_kips": 54.061876,
     "branch_mpki": 3.260265,
     "commit_branch_mpki": 3.301598,
     "cond_mpki": 3.121198,
@@ -2429,7 +2429,7 @@
   "web_13_trace": {
     "ipc": 1.659188,
     "cpi": 0.602704,
-    "host_kips": 70.027686,
+    "host_kips": 31.883032,
     "branch_mpki": 2.551612,
     "commit_branch_mpki": 2.612762,
     "cond_mpki": 2.18046,
@@ -2456,7 +2456,7 @@
   "web_14_trace": {
     "ipc": 2.349564,
     "cpi": 0.425611,
-    "host_kips": 77.553736,
+    "host_kips": 31.336175,
     "branch_mpki": 1.574629,
     "commit_branch_mpki": 1.575171,
     "cond_mpki": 1.557229,
@@ -2483,7 +2483,7 @@
   "web_15_trace": {
     "ipc": 1.72375,
     "cpi": 0.580131,
-    "host_kips": 64.327352,
+    "host_kips": 39.703155,
     "branch_mpki": 4.264042,
     "commit_branch_mpki": 4.350976,
     "cond_mpki": 3.587635,
@@ -2510,7 +2510,7 @@
   "web_16_trace": {
     "ipc": 1.330373,
     "cpi": 0.751669,
-    "host_kips": 65.595435,
+    "host_kips": 38.349532,
     "branch_mpki": 2.244695,
     "commit_branch_mpki": 2.294994,
     "cond_mpki": 1.980995,
@@ -2537,7 +2537,7 @@
   "web_17_trace": {
     "ipc": 1.988834,
     "cpi": 0.502807,
-    "host_kips": 69.322553,
+    "host_kips": 18.126905,
     "branch_mpki": 1.176266,
     "commit_branch_mpki": 1.206666,
     "cond_mpki": 0.794666,
@@ -2564,7 +2564,7 @@
   "web_18_trace": {
     "ipc": 2.506896,
     "cpi": 0.3989,
-    "host_kips": 82.057057,
+    "host_kips": 86.505363,
     "branch_mpki": 1.392131,
     "commit_branch_mpki": 1.395064,
     "cond_mpki": 1.377597,
@@ -2591,7 +2591,7 @@
   "web_19_trace": {
     "ipc": 1.361242,
     "cpi": 0.734623,
-    "host_kips": 30.723883,
+    "host_kips": 52.173962,
     "branch_mpki": 6.89346,
     "commit_branch_mpki": 7.011993,
     "cond_mpki": 5.704661,
@@ -2618,7 +2618,7 @@
   "web_1_trace": {
     "ipc": 2.162175,
     "cpi": 0.462497,
-    "host_kips": 71.744587,
+    "host_kips": 35.435012,
     "branch_mpki": 2.897469,
     "commit_branch_mpki": 2.950671,
     "cond_mpki": 1.841394,
@@ -2645,7 +2645,7 @@
   "web_20_trace": {
     "ipc": 1.674685,
     "cpi": 0.597127,
-    "host_kips": 64.985716,
+    "host_kips": 40.247935,
     "branch_mpki": 5.485799,
     "commit_branch_mpki": 5.660299,
     "cond_mpki": 3.915199,
@@ -2672,7 +2672,7 @@
   "web_21_trace": {
     "ipc": 1.516276,
     "cpi": 0.65951,
-    "host_kips": 90.503475,
+    "host_kips": 43.574384,
     "branch_mpki": 2.623459,
     "commit_branch_mpki": 2.652259,
     "cond_mpki": 2.424793,
@@ -2699,7 +2699,7 @@
   "web_22_trace": {
     "ipc": 2.445588,
     "cpi": 0.4089,
-    "host_kips": 99.443377,
+    "host_kips": 84.189476,
     "branch_mpki": 1.513596,
     "commit_branch_mpki": 1.517596,
     "cond_mpki": 1.502496,
@@ -2726,7 +2726,7 @@
   "web_23_trace": {
     "ipc": 1.687332,
     "cpi": 0.592652,
-    "host_kips": 67.663726,
+    "host_kips": 65.548125,
     "branch_mpki": 1.625196,
     "commit_branch_mpki": 1.651596,
     "cond_mpki": 1.465797,
@@ -2753,7 +2753,7 @@
   "web_24_trace": {
     "ipc": 1.787805,
     "cpi": 0.559345,
-    "host_kips": 60.920746,
+    "host_kips": 68.832168,
     "branch_mpki": 2.342948,
     "commit_branch_mpki": 2.407748,
     "cond_mpki": 2.114413,
@@ -2780,7 +2780,7 @@
   "web_25_trace": {
     "ipc": 1.896179,
     "cpi": 0.527376,
-    "host_kips": 55.953298,
+    "host_kips": 36.849506,
     "branch_mpki": 5.668015,
     "commit_branch_mpki": 5.699082,
     "cond_mpki": 4.992547,
@@ -2807,7 +2807,7 @@
   "web_2_trace": {
     "ipc": 2.057156,
     "cpi": 0.486108,
-    "host_kips": 33.681724,
+    "host_kips": 26.694257,
     "branch_mpki": 3.11137,
     "commit_branch_mpki": 3.11782,
     "cond_mpki": 2.812118,
@@ -2834,7 +2834,7 @@
   "web_3_trace": {
     "ipc": 2.472668,
     "cpi": 0.404421,
-    "host_kips": 79.907268,
+    "host_kips": 61.150829,
     "branch_mpki": 2.371951,
     "commit_branch_mpki": 2.380751,
     "cond_mpki": 2.049401,
@@ -2861,7 +2861,7 @@
   "web_4_trace": {
     "ipc": 2.02528,
     "cpi": 0.493759,
-    "host_kips": 79.932265,
+    "host_kips": 34.324492,
     "branch_mpki": 2.827071,
     "commit_branch_mpki": 2.854921,
     "cond_mpki": 2.390168,
@@ -2888,7 +2888,7 @@
   "web_5_trace": {
     "ipc": 2.064382,
     "cpi": 0.484406,
-    "host_kips": 74.990045,
+    "host_kips": 23.927553,
     "branch_mpki": 3.545827,
     "commit_branch_mpki": 3.569628,
     "cond_mpki": 3.280875,
@@ -2915,7 +2915,7 @@
   "web_6_trace": {
     "ipc": 2.043067,
     "cpi": 0.48946,
-    "host_kips": 55.300559,
+    "host_kips": 26.324449,
     "branch_mpki": 3.8519,
     "commit_branch_mpki": 3.859,
     "cond_mpki": 3.5728,
@@ -2942,7 +2942,7 @@
   "web_7_trace": {
     "ipc": 2.308136,
     "cpi": 0.43325,
-    "host_kips": 102.385195,
+    "host_kips": 34.46005,
     "branch_mpki": 6.089423,
     "commit_branch_mpki": 6.117823,
     "cond_mpki": 6.069873,
@@ -2969,7 +2969,7 @@
   "web_8_trace": {
     "ipc": 2.159421,
     "cpi": 0.463087,
-    "host_kips": 60.081642,
+    "host_kips": 13.293703,
     "branch_mpki": 3.157104,
     "commit_branch_mpki": 3.169104,
     "cond_mpki": 2.661603,
@@ -2996,7 +2996,7 @@
   "web_9_trace": {
     "ipc": 6.14334,
     "cpi": 0.162778,
-    "host_kips": 107.636376,
+    "host_kips": 69.191887,
     "branch_mpki": 0.00685,
     "commit_branch_mpki": 0.0071,
     "cond_mpki": 0.00685,
