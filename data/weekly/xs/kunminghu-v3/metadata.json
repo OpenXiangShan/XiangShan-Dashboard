@@ -1,4 +1,9 @@
 {
+  "48759641857": {
+    "hash": "c1f014cd96ee2b0186653bcc78f3c422eb6a14a8",
+    "title": "fix(mpt): handle MMPT changes, fences, and PMP checks (#6468)",
+    "date": 1796957155
+  },
   "47311964516": {
     "hash": "3c75c53c90d86bcff671db46bfe981d3d2845c6f",
     "title": "fix(csr): fix hvictl VS interrupt injection for IID 0, 2, 6, 10 and >= 64 (#7100)",

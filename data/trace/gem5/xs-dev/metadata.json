@@ -1,4 +1,14 @@
 {
+  "48969878172": {
+    "hash": "bb147f748f8f69fe9e4a1d88c0b2693b4bdf0e1d",
+    "title": "ci: Separate H Tests from gem5 Full Tests and Optimize RV64GCBH Configuration (#1501)",
+    "date": 1797075632
+  },
+  "48969660781": {
+    "hash": "d936e14c9c344d22d126ed476ad0e5260dacf7a9",
+    "title": "fix(ci): Fail PR Quick Check on SPEC06 errors (#1507)",
+    "date": 1797075487
+  },
   "48730061174": {
     "hash": "208f2588e2f39a89d5856bf0e40d9d3a31dd1ce8",
     "title": "fix(mem-cache): Apply access filters before prefetch hit training (#1504)",
