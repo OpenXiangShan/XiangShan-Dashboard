@@ -1,0 +1,97 @@
+{
+  "48730061174": {
+    "hash": "208f2588e2f39a89d5856bf0e40d9d3a31dd1ce8",
+    "title": "fix(mem-cache): Apply access filters before prefetch hit training (#1504)",
+    "date": 1796901375
+  },
+  "48694616429": {
+    "hash": "208f2588e2f39a89d5856bf0e40d9d3a31dd1ce8",
+    "title": "fix(mem-cache): Apply access filters before prefetch hit training (#1504)",
+    "date": 1796901375
+  },
+  "48533691785": {
+    "hash": "208f2588e2f39a89d5856bf0e40d9d3a31dd1ce8",
+    "title": "fix(mem-cache): Apply access filters before prefetch hit training (#1504)",
+    "date": 1796901375
+  },
+  "48458867777": {
+    "hash": "912bb8b8a1d7fde0c8fa546acc282ec7c051bd0f",
+    "title": "perf(bpu): Borrow committed fetch targets (#1489)",
+    "date": 1796870649
+  },
+  "48458645823": {
+    "hash": "d3762af8d35106e3675fac025723f4f497303e71",
+    "title": "perf(bpu): Cache the MGSC block-address shift (#1492)",
+    "date": 1796870550
+  },
+  "48457502784": {
+    "hash": "50b6f34e60b4506b1037c50b8b2e80e4d464b335",
+    "title": "perf(cpu-o3): Skip disabled PerfCCT commit work (#1494)",
+    "date": 1796870038
+  },
+  "48454577694": {
+    "hash": "753f2212cd47dd01eebab92521ff8f8c4a90fc6f",
+    "title": "perf(bpu): Keep small MGSC index lists inline (#1496)",
+    "date": 1796868732
+  },
+  "48221448591": {
+    "hash": "27a00254c2f1308604008b2483355305d730939b",
+    "title": "fix(mem-ruby): Preserve KMHV3 coherent writes and SMT ordering (#1419)",
+    "date": 1796787046
+  },
+  "48216797851": {
+    "hash": "97c6ab0d665e32eba31e28bd415b7de9c6998252",
+    "title": "feat(cpu-o3): Add TraceStaticInst and exact trace mem offsets (#1444)",
+    "date": 1796784877
+  },
+  "48033355492": {
+    "hash": "413db37db17929ff26a279bccd5b7ef28dce9cb0",
+    "title": "matrix: Implement the CUTE execution backend (#1369)",
+    "date": 1796723365
+  },
+  "48033141204": {
+    "hash": "7f4b183bf52aca032f2dce50ea45d2448dd433e6",
+    "title": "arch-riscv: Fix RVV widening conversions for 16-bit inputs (#1372)",
+    "date": 1796723290
+  },
+  "48031068873": {
+    "hash": "4a8fb7c5484c011bd5160a01324770c1b85f7ee6",
+    "title": "perf(mem-cache): Compact snoop masks for up to 64 ports (#1402)",
+    "date": 1796722557
+  },
+  "48019981884": {
+    "hash": "16442d73509df9b6ba21d519b63ff669db8448ef",
+    "title": "feat(mem-cache): Model paired I-cache data bank conflicts (#1452)",
+    "date": 1796718533
+  },
+  "48015153763": {
+    "hash": "40e3c13050545f3f50888f0a7c7bfaf0dc0db837",
+    "title": "fix(cpu-o3): Limit demand fetches to predicted 8B banks (#1436)",
+    "date": 1796716661
+  },
+  "47981590003": {
+    "hash": "e73bb56e0990734c7037385ac27069d7e2ad1a08",
+    "title": "perf(bpu): Use final TAGE direction for MGSC bias fallback (#1477)",
+    "date": 1796701660
+  },
+  "47790982783": {
+    "hash": "3a4f35df5df0b0f06f70a79b70e8f7bc325e7bc2",
+    "title": "arch-riscv: Implement full-system Matrix instructions and CSRs (#1368)",
+    "date": 1796635933
+  },
+  "47296480681": {
+    "hash": "45ce61a647bef20807f1fdd35eda786bc08c586a",
+    "title": "feat(mem-cache): Align KMHV3 L3 Stream prefetching (#1423)",
+    "date": 1796367025
+  },
+  "45904637694": {
+    "hash": "6509b9ef0b21de10b7f68b35f63e8f950bd78665",
+    "title": "chore(misc): Standardize commit subjects and PR guidelines (#1388)[skip ci]",
+    "date": 1795674250
+  },
+  "44620883786": {
+    "hash": "275ece544c1666df8ab12d2c4f293b0dfd6e342d",
+    "title": "cpu-o3: Detect SMT RAR violations with local write snoops (#1346)",
+    "date": 1795072350
+  }
+}
