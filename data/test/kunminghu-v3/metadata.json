@@ -1,4 +1,9 @@
 {
+  "49063197908": {
+    "hash": "47611becf66bebe8e48856b1accb5993ba71ff23",
+    "title": "fix(xspdb): use self.dut in the interactive run loop (#7171)",
+    "date": 1797133563
+  },
   "48763361423": {
     "hash": "c0b1d3f90c9db39dabc14435ce7d97f99124b7aa",
     "title": "fix(Mainpipe): do not replay a amo refill (#7197)",
