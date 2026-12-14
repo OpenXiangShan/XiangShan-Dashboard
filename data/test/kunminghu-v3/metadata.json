@@ -1,4 +1,9 @@
 {
+  "49111788344": {
+    "hash": "04d38fe2acf604921bc3fe74b34e39a93a0115bc",
+    "title": "build: fix verilator failure in some special cases (#7178)",
+    "date": 1797166285
+  },
   "49063197908": {
     "hash": "47611becf66bebe8e48856b1accb5993ba71ff23",
     "title": "fix(xspdb): use self.dut in the interactive run loop (#7171)",
