@@ -1,4 +1,29 @@
 {
+  "49261421220": {
+    "hash": "6053167b3e76004d7ebf69cdce7eca906e0e73e0",
+    "title": "fix(PTWCache): use latched L0 bitmap check result (#7131)",
+    "date": 1797242806
+  },
+  "49230447419": {
+    "hash": "7d6c8a61cc032e5f77b4e78b3efc302969e31331",
+    "title": "chore(MissQueue): simplify logic and trim assertions (#7201)",
+    "date": 1797231118
+  },
+  "49208018661": {
+    "hash": "75f9818d1ab1cb3ee0db69ea56952afefb0aa418",
+    "title": "fix(rob): remove diffTrapPending from ROB retirement control (#7213)",
+    "date": 1797220189
+  },
+  "49203450271": {
+    "hash": "9313268feb5d91214e447b9c479778f4e5f01736",
+    "title": "feat(LoadQueueReplay): reserve LRQ credits at OG1 and allocate entries at s0 (#7118)",
+    "date": 1797217821
+  },
+  "49196965723": {
+    "hash": "d94872589bb2548f6b5afc5bd2511e570b5ded74",
+    "title": "fix(bpuBlame): correct logic for position error of returns (#7102)",
+    "date": 1797214421
+  },
   "49111788344": {
     "hash": "04d38fe2acf604921bc3fe74b34e39a93a0115bc",
     "title": "build: fix verilator failure in some special cases (#7178)",

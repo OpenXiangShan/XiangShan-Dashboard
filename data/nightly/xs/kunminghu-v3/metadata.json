@@ -1,4 +1,9 @@
 {
+  "49128821011": {
+    "hash": "04d38fe2acf604921bc3fe74b34e39a93a0115bc",
+    "title": "build: fix verilator failure in some special cases (#7178)",
+    "date": 1797166285
+  },
   "48992504706": {
     "hash": "c0b1d3f90c9db39dabc14435ce7d97f99124b7aa",
     "title": "fix(Mainpipe): do not replay a amo refill (#7197)",
