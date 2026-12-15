@@ -1,4 +1,24 @@
 {
+  "49515066686": {
+    "hash": "4533775af129dabaf843616a137af98566fdffab",
+    "title": "fix(mem-cache): Skip demand training in WorkerPrefetcher (#1526)",
+    "date": 1797329241
+  },
+  "49489701180": {
+    "hash": "76ca58e81a5d29ded51bc9546f8ab905059829f0",
+    "title": "refactor(arch-riscv): Decouple TLB replacement policies (#1497)",
+    "date": 1797320269
+  },
+  "49473090660": {
+    "hash": "11a7563a9d3a03456eb6c97241f8539a012e838e",
+    "title": "mem-cache: Fix shared block filters and Berti replacement state (#1505)",
+    "date": 1797313318
+  },
+  "49471854804": {
+    "hash": "a88b8251d6cdb197cfeb63ca20df0899d1fadc2e",
+    "title": "Perf/disable profilers by default (#1524)",
+    "date": 1797312765
+  },
   "49269708593": {
     "hash": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
     "title": "feat(cpu-o3,configs): Enable opt-in FDIP in trace mode (#1502)",
