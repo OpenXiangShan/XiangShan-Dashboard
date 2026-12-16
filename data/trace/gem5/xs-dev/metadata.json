@@ -1,4 +1,9 @@
 {
+  "49725091942": {
+    "hash": "2d101353fd7c3e50365ece545f497acbfc9456cf",
+    "title": "CI: Update RV64CGBH Full Test Slice and NEMU Ref (#1525)",
+    "date": 1797398200
+  },
   "49515066686": {
     "hash": "4533775af129dabaf843616a137af98566fdffab",
     "title": "fix(mem-cache): Skip demand training in WorkerPrefetcher (#1526)",
