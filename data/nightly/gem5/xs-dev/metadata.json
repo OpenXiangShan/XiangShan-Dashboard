@@ -1,4 +1,44 @@
 {
+  "49978225300": {
+    "hash": "cd3875b63b9a86017fc9bca4053f3d6ef4d5a31e",
+    "title": "feat(cpu-o3): Add a 10-wide KMHv5 forward configuration (#1535)",
+    "date": 1797482739
+  },
+  "49978225184": {
+    "hash": "cd3875b63b9a86017fc9bca4053f3d6ef4d5a31e",
+    "title": "feat(cpu-o3): Add a 10-wide KMHv5 forward configuration (#1535)",
+    "date": 1797482739
+  },
+  "49978225092": {
+    "hash": "cd3875b63b9a86017fc9bca4053f3d6ef4d5a31e",
+    "title": "feat(cpu-o3): Add a 10-wide KMHv5 forward configuration (#1535)",
+    "date": 1797482739
+  },
+  "49978225065": {
+    "hash": "cd3875b63b9a86017fc9bca4053f3d6ef4d5a31e",
+    "title": "feat(cpu-o3): Add a 10-wide KMHv5 forward configuration (#1535)",
+    "date": 1797482739
+  },
+  "49972449201": {
+    "hash": "07be34c117b217f79efb9067b22c4f02ad1df87f",
+    "title": "fix(cpu-o3): Drop squashed issues and suppress bypass wakeups (#1553)",
+    "date": 1797480143
+  },
+  "49972449137": {
+    "hash": "07be34c117b217f79efb9067b22c4f02ad1df87f",
+    "title": "fix(cpu-o3): Drop squashed issues and suppress bypass wakeups (#1553)",
+    "date": 1797480143
+  },
+  "49972449125": {
+    "hash": "07be34c117b217f79efb9067b22c4f02ad1df87f",
+    "title": "fix(cpu-o3): Drop squashed issues and suppress bypass wakeups (#1553)",
+    "date": 1797480143
+  },
+  "49972449087": {
+    "hash": "07be34c117b217f79efb9067b22c4f02ad1df87f",
+    "title": "fix(cpu-o3): Drop squashed issues and suppress bypass wakeups (#1553)",
+    "date": 1797480143
+  },
   "49801351107": {
     "hash": "d46611defd074a59ec7e5c151ce2868137a39aa4",
     "title": "fix(mem-cache): Reselect busy L1D refill victims (#1537)",

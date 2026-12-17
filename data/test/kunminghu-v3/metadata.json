@@ -1,4 +1,9 @@
 {
+  "49958265141": {
+    "hash": "14b5fc3b0a69b04d8639b1864a905b8122c33783",
+    "title": "fix(NewCSR): gate native trigger breakpoints on handler reentrancy",
+    "date": 1797473953
+  },
   "49732348297": {
     "hash": "2e8841eb644594b2783c8483a576c8e70ab3cc5e",
     "title": "refactor(mmu): unify MMU flush condition via TlbCsrBundle.isMmuFlush (#7110)",
