@@ -1,4 +1,9 @@
 {
+  "49834772114": {
+    "hash": "7b0dd7002da9ef82ba792fe0a901344a46e78a84",
+    "title": "bump(XSCache): fix to keep the right coh-state  (#7206)",
+    "date": 1797413483
+  },
   "49578662716": {
     "hash": "ab701884f1d5605f18db29888a8f1bcfaba12080",
     "title": "feat(sim): integrate MCSim and YuQuan memory backends (#6807)",
