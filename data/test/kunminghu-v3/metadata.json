@@ -1,4 +1,9 @@
 {
+  "49984159976": {
+    "hash": "12360363272542ed6397365dc087d5dfbbd684bd",
+    "title": "fix(csr): gate xRET redirect with xretTargetPc validity to prevent stale redirects on illegal DRET",
+    "date": 1797485409
+  },
   "49958265141": {
     "hash": "14b5fc3b0a69b04d8639b1864a905b8122c33783",
     "title": "fix(NewCSR): gate native trigger breakpoints on handler reentrancy",
