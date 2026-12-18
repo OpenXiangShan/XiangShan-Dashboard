@@ -1,4 +1,9 @@
 {
+  "50126556120": {
+    "hash": "8d102f6fe15a49f87877d96d5e075e970cfeab44",
+    "title": "ci(perf): Chart SPEC06 IPC changes and fold PR tables (#1558)[skip ci]",
+    "date": 1797497321
+  },
   "48730061174": {
     "hash": "208f2588e2f39a89d5856bf0e40d9d3a31dd1ce8",
     "title": "fix(mem-cache): Apply access filters before prefetch hit training (#1504)",

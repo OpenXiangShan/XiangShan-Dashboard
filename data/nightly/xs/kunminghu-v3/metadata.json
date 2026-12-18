@@ -1,4 +1,9 @@
 {
+  "50090369196": {
+    "hash": "12360363272542ed6397365dc087d5dfbbd684bd",
+    "title": "fix(csr): gate xRET redirect with xretTargetPc validity to prevent stale redirects on illegal DRET",
+    "date": 1797485409
+  },
   "49834772114": {
     "hash": "7b0dd7002da9ef82ba792fe0a901344a46e78a84",
     "title": "bump(XSCache): fix to keep the right coh-state  (#7206)",

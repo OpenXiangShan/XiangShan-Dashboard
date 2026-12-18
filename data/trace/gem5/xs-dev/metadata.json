@@ -1,8 +1,18 @@
 {
+  "50235665540": {
+    "hash": "2e18878fb693cba837b5094cd1b727b8562b6f5d",
+    "title": "refactor(arch-riscv): Align L1 TLB refill way selection with RTL (#1545)",
+    "date": 1797573210
+  },
   "50218139391": {
     "hash": "2f52356386b7bde62358dbe6a0bc5afe6ff2148c",
     "title": "feat(cpu-o3): Execute vset out of order and fix RVV handling (#1478)",
     "date": 1797564847
+  },
+  "50126556120": {
+    "hash": "8d102f6fe15a49f87877d96d5e075e970cfeab44",
+    "title": "ci(perf): Chart SPEC06 IPC changes and fold PR tables (#1558)[skip ci]",
+    "date": 1797497321
   },
   "50011727608": {
     "hash": "94d79dd196bce5e73afc619c414ce51578119c8c",

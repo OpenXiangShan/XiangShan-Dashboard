@@ -1,4 +1,24 @@
 {
+  "50221251491": {
+    "hash": "03e7d62e9596882d9937e88454f0f40fabbcb8a9",
+    "title": "fix(lsu): nuke Load S1 from cross-16B store head (#6388)",
+    "date": 1797566373
+  },
+  "50217354122": {
+    "hash": "6726945572f8cc45bd3afbc4757d84a6835f6c40",
+    "title": "fix(ICachePrefetchPipe): drop 2-prefetch when exception detected (#7236)",
+    "date": 1797564475
+  },
+  "50217134790": {
+    "hash": "0028c75b86780d709bd2ead0694e6b25931f4bac",
+    "title": "chore(topdown): avoid affecting the accuracy of standalone frontend PPA evaluation (#7268)",
+    "date": 1797564369
+  },
+  "50215478373": {
+    "hash": "154719a392228841fa4213890f50115129614a77",
+    "title": "fix(ICache): hold ECC check results on Ifu stall (#7147)",
+    "date": 1797563605
+  },
   "49984159976": {
     "hash": "12360363272542ed6397365dc087d5dfbbd684bd",
     "title": "fix(csr): gate xRET redirect with xretTargetPc validity to prevent stale redirects on illegal DRET",
