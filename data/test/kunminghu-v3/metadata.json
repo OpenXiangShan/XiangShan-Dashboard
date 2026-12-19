@@ -1,4 +1,9 @@
 {
+  "50455792653": {
+    "hash": "54f29110fc1756b9ee88a6dfc033b1d4b0a824ea",
+    "title": "fix(TLB): invalidate conflicting L1 entries on multiple hits",
+    "date": 1797662544
+  },
   "50221251491": {
     "hash": "03e7d62e9596882d9937e88454f0f40fabbcb8a9",
     "title": "fix(lsu): nuke Load S1 from cross-16B store head (#6388)",
