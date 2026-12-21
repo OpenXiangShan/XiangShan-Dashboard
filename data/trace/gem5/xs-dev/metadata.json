@@ -1,4 +1,14 @@
 {
+  "50792037698": {
+    "hash": "51fda4fe258dd9635c243392ed93090673fd6f52",
+    "title": "fix(arch-riscv): Handle unaligned scalar memory, Zcmop and per-hart WFI (#1564)",
+    "date": 1797853006
+  },
+  "50791495725": {
+    "hash": "d35237040669d865c395ef28daa2f94195602c34",
+    "title": "feat(bpu): Add isolated MBTB and TAGE alternate queries (#1450)",
+    "date": 1797852812
+  },
   "50763778317": {
     "hash": "86e8b3e298db81f52c701eac0d47e0ee16b091b6",
     "title": "feat(mem-ruby): Model KMHV3 L2 and refill timing in CHI (#1420)",
