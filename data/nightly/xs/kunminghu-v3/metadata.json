@@ -1,4 +1,9 @@
 {
+  "50644773122": {
+    "hash": "54f29110fc1756b9ee88a6dfc033b1d4b0a824ea",
+    "title": "fix(TLB): invalidate conflicting L1 entries on multiple hits",
+    "date": 1797662544
+  },
   "50090369196": {
     "hash": "12360363272542ed6397365dc087d5dfbbd684bd",
     "title": "fix(csr): gate xRET redirect with xretTargetPc validity to prevent stale redirects on illegal DRET",
