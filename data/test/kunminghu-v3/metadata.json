@@ -1,4 +1,19 @@
 {
+  "50999302629": {
+    "hash": "46137f8f78b17f29e59a9958df74d9e05317db21",
+    "title": "fix(ifu): first half of cross-boundary jump insts should not be decoded (#7162)",
+    "date": 1797924086
+  },
+  "50975122831": {
+    "hash": "206f5c4dfee1c3b14eae5285952a686af4b2d1ef",
+    "title": "scripts: rewrite get_free_cores (#7277)",
+    "date": 1797914854
+  },
+  "50961012480": {
+    "hash": "fed76d3d02689ffbd05e3faf8df0aad4a849ad54",
+    "title": "feat(NTL): support Zihintntl (#7237)",
+    "date": 1797909170
+  },
   "50944608923": {
     "hash": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
     "title": "chore: switch default Chisel version to 7.16.0-xiangshan-2 (#7077)",
