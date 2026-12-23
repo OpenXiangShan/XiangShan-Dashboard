@@ -1,4 +1,24 @@
 {
+  "51269143515": {
+    "hash": "d0418196b052d3438d2e38c0b2aaac68af0fc8a6",
+    "title": "fix(arch-riscv): Allow unaligned scalar RAM accesses in NEMU (#1576)",
+    "date": 1798008388
+  },
+  "51268424968": {
+    "hash": "745d413c57099ec7a22c6603f14955458733dfb1",
+    "title": "fix(arch-riscv): Remove private page-table walker caches (#1580)",
+    "date": 1798008133
+  },
+  "51236395124": {
+    "hash": "a6807945630a0ba99832d77c6a9fee61ac797101",
+    "title": "fix(cpu-o3): Keep fences waiting for older stores not yet marked canWB (#1574)",
+    "date": 1797995923
+  },
+  "51235782393": {
+    "hash": "e0e51f7d28e9975ca990c9f41e4156d7ce1b1c23",
+    "title": "ci(perf): Generalize PR performance reports (#1581)",
+    "date": 1797995694
+  },
   "50792037698": {
     "hash": "51fda4fe258dd9635c243392ed93090673fd6f52",
     "title": "fix(arch-riscv): Handle unaligned scalar memory, Zcmop and per-hart WFI (#1564)",
