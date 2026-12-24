@@ -1,4 +1,34 @@
 {
+  "51563073779": {
+    "hash": "d237e8306c7198eda889d5d6e7b2c8d19b1410dd",
+    "title": "ci(perf): Enable PR performance reports for H SPEC06 (#1621)",
+    "date": 1798107147
+  },
+  "51562951632": {
+    "hash": "f26dcd855924098febe43deffe006e0f2165b8b1",
+    "title": "perf(mem): Skip zero blocks during Zstd checkpoint restore (#1614)",
+    "date": 1798107105
+  },
+  "51535589891": {
+    "hash": "619dc9bf7fe903d720a5c787438de4d1966663e0",
+    "title": "Merge pull request #1600 from OpenXiangShan/Zfa",
+    "date": 1798097087
+  },
+  "51503502224": {
+    "hash": "60e28cb0452f1126bb30c5b64e9e424a10a9ce6a",
+    "title": "Merge pull request #1512 from OpenXiangShan/Rename-align",
+    "date": 1798084075
+  },
+  "51495513016": {
+    "hash": "2cb512ae5df69be307d5dd81e6fc39dcd9c9f2c6",
+    "title": "fix(cpu-pred): Fix ITTAGE, ABTB, and TAGE UpperBound bugs (#1552)",
+    "date": 1798080829
+  },
+  "51494953164": {
+    "hash": "30446aa0af6e0456407e6c7ed05f37364a9e0e40",
+    "title": "perf(SC-sim): Skip unused local history maintenance (#1575)",
+    "date": 1798080601
+  },
   "51492251514": {
     "hash": "521a76451b17e17cd17d3a6002288a2cfddd1705",
     "title": "cpu-o3: Share the L1D MainPipe skid buffer (#1394)",

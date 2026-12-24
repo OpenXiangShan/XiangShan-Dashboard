@@ -1,4 +1,9 @@
 {
+  "51370684347": {
+    "hash": "1b10e2b03539c004eadbf8e69a580e8c5169ddd9",
+    "title": "ci(perf-trigger): switch perf-build to runners with builder label (#7369)",
+    "date": 1798011276
+  },
   "51098094458": {
     "hash": "d42c05513be1dc1dee9e1541bbcc8bbf85ed3dc2",
     "title": "misc(CODEOWNERS): update MemBlock and top code owners (#7351)",
