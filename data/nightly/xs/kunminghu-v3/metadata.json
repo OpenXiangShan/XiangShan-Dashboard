@@ -1,4 +1,9 @@
 {
+  "51098094458": {
+    "hash": "d42c05513be1dc1dee9e1541bbcc8bbf85ed3dc2",
+    "title": "misc(CODEOWNERS): update MemBlock and top code owners (#7351)",
+    "date": 1797941560
+  },
   "50835859079": {
     "hash": "111107722fb71aede19ef2195212f5605a296b2f",
     "title": "feat(Phr): advance PHR by 2 blocks (#7202)",
