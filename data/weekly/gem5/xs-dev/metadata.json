@@ -1,4 +1,9 @@
 {
+  "51653797980": {
+    "hash": "08848bfa53e42ed72404ea34073a26e492348056",
+    "title": "perf(cpu-o3): Index scheduler register cache by physical ID (#1605)",
+    "date": 1798119981
+  },
   "50126556120": {
     "hash": "8d102f6fe15a49f87877d96d5e075e970cfeab44",
     "title": "ci(perf): Chart SPEC06 IPC changes and fold PR tables (#1558)[skip ci]",
