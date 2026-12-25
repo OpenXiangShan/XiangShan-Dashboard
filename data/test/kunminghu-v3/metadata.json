@@ -1,4 +1,19 @@
 {
+  "51743621336": {
+    "hash": "002fcf7cce23092e39b36e8bc39b068d9f3a14b6",
+    "title": "submodule: bump difftest and ready-to-run (NEMU) (#7372)",
+    "date": 1798181927
+  },
+  "51728157107": {
+    "hash": "dc72b19f3132307681354ee8ead3d3cfb77346dd",
+    "title": "fix(sim): use RAM-relative addresses with YuQuan MAP3 (#7402)",
+    "date": 1798174648
+  },
+  "51567082411": {
+    "hash": "015c647a026c519a437c7c20937458a62647c5a0",
+    "title": "feat(Sbuffer): to suppurt prefetch for Sbuffer (#7217)",
+    "date": 1798108603
+  },
   "51275065017": {
     "hash": "d234f9daa4befa12dfed11e8007ca23df6a0a08a",
     "title": "ci: stability improvements (#7278)",
