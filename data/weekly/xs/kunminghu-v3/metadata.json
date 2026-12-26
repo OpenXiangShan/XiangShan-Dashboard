@@ -1,4 +1,9 @@
 {
+  "51767114710": {
+    "hash": "002fcf7cce23092e39b36e8bc39b068d9f3a14b6",
+    "title": "submodule: bump difftest and ready-to-run (NEMU) (#7372)",
+    "date": 1798181927
+  },
   "50271734131": {
     "hash": "03e7d62e9596882d9937e88454f0f40fabbcb8a9",
     "title": "fix(lsu): nuke Load S1 from cross-16B store head (#6388)",
