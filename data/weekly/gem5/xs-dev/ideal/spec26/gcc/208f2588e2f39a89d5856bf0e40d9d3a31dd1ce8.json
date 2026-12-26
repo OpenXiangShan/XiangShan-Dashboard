@@ -1,0 +1,80 @@
+{
+  "stockfish": {
+    "score": 0.639
+  },
+  "ntest": {
+    "score": 0.975
+  },
+  "sqlite": {
+    "score": 1.045
+  },
+  "omnetpp": {
+    "score": 1.384
+  },
+  "cpython": {
+    "score": 1.785
+  },
+  "gcc": {
+    "score": 1.474
+  },
+  "llvm": {
+    "score": 1.116
+  },
+  "cppcheck": {
+    "score": 1.237
+  },
+  "abc": {
+    "score": 1.203
+  },
+  "vpr": {
+    "score": 1.255
+  },
+  "gem5": {
+    "score": 1.413
+  },
+  "sealcrypto": {
+    "score": 0.8
+  },
+  "ns3": {
+    "score": 1.257
+  },
+  "zstd": {
+    "score": 0.455
+  },
+  "cactus": {
+    "score": 0.867
+  },
+  "palm": {
+    "score": 1.702
+  },
+  "astcenc": {
+    "score": 1.018
+  },
+  "ocio": {
+    "score": 1.349
+  },
+  "gmsh": {
+    "score": 1.264
+  },
+  "flightdm": {
+    "score": 1.403
+  },
+  "fotonik3d": {
+    "score": 2.756
+  },
+  "roms": {
+    "score": 1.751
+  },
+  "femflow": {
+    "score": 1.452
+  },
+  "nest": {
+    "score": 1.84
+  },
+  "marian": {
+    "score": 0.538
+  },
+  "lbm": {
+    "score": 1.227
+  }
+}
