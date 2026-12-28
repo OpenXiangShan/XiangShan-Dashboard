@@ -1,4 +1,14 @@
 {
+  "52218077938": {
+    "hash": "56c0d324f678d2c2d5a37744eb9eeecad9190761",
+    "title": "fix(csr): fix xiselect field widths and reject out-of-range writes",
+    "date": 1798428976
+  },
+  "52206705870": {
+    "hash": "5dcb33c2cee37e91e13ff9503b0acbf35f652ce5",
+    "title": "fix(ext): use RobCommitWidth for plugin IO (#7473)",
+    "date": 1798423449
+  },
   "51778012346": {
     "hash": "869d375d119a645b0dbb314fb1c9d2403f14053a",
     "title": "feat(ext): add CoreExtPlugin framework and ExtProxyFu execution channel (#7067)",

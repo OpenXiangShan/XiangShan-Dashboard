@@ -1,4 +1,114 @@
 {
+  "52266563269": {
+    "hash": "eec84008f4bd7a152c15168bfb7ad603043716e1",
+    "title": "fix(cpu-pred): Replay committed branches on trap squash recovery (#1566)",
+    "date": 1798450215
+  },
+  "52266563243": {
+    "hash": "eec84008f4bd7a152c15168bfb7ad603043716e1",
+    "title": "fix(cpu-pred): Replay committed branches on trap squash recovery (#1566)",
+    "date": 1798450215
+  },
+  "52266563170": {
+    "hash": "eec84008f4bd7a152c15168bfb7ad603043716e1",
+    "title": "fix(cpu-pred): Replay committed branches on trap squash recovery (#1566)",
+    "date": 1798450215
+  },
+  "52266563129": {
+    "hash": "eec84008f4bd7a152c15168bfb7ad603043716e1",
+    "title": "fix(cpu-pred): Replay committed branches on trap squash recovery (#1566)",
+    "date": 1798450215
+  },
+  "52261727252": {
+    "hash": "1101ee3856d1f2e9b4f83981365b86e3e6580788",
+    "title": "fix(bpu): Use disjoint full-rank PC hash in BTBITTAGE (#1642)",
+    "date": 1798448428
+  },
+  "52261727224": {
+    "hash": "1101ee3856d1f2e9b4f83981365b86e3e6580788",
+    "title": "fix(bpu): Use disjoint full-rank PC hash in BTBITTAGE (#1642)",
+    "date": 1798448428
+  },
+  "52261727208": {
+    "hash": "1101ee3856d1f2e9b4f83981365b86e3e6580788",
+    "title": "fix(bpu): Use disjoint full-rank PC hash in BTBITTAGE (#1642)",
+    "date": 1798448428
+  },
+  "52261727175": {
+    "hash": "1101ee3856d1f2e9b4f83981365b86e3e6580788",
+    "title": "fix(bpu): Use disjoint full-rank PC hash in BTBITTAGE (#1642)",
+    "date": 1798448428
+  },
+  "52249302087": {
+    "hash": "0d2a158e29bbf796253c9523e97ead76c60eda97",
+    "title": "Merge pull request #1579 from OpenXiangShan/mstatus_FS/VS-lost_updata",
+    "date": 1798443408
+  },
+  "52249301889": {
+    "hash": "0d2a158e29bbf796253c9523e97ead76c60eda97",
+    "title": "Merge pull request #1579 from OpenXiangShan/mstatus_FS/VS-lost_updata",
+    "date": 1798443408
+  },
+  "52249301873": {
+    "hash": "0d2a158e29bbf796253c9523e97ead76c60eda97",
+    "title": "Merge pull request #1579 from OpenXiangShan/mstatus_FS/VS-lost_updata",
+    "date": 1798443408
+  },
+  "52249301847": {
+    "hash": "0d2a158e29bbf796253c9523e97ead76c60eda97",
+    "title": "Merge pull request #1579 from OpenXiangShan/mstatus_FS/VS-lost_updata",
+    "date": 1798443408
+  },
+  "52248289167": {
+    "hash": "4985ce9e767a0c2ac95821fa8cdb6550c7488535",
+    "title": "fix(arch-riscv): Align sfence/hfence L1/L2 scope with RTL (#1587)",
+    "date": 1798442993
+  },
+  "52248289136": {
+    "hash": "4985ce9e767a0c2ac95821fa8cdb6550c7488535",
+    "title": "fix(arch-riscv): Align sfence/hfence L1/L2 scope with RTL (#1587)",
+    "date": 1798442993
+  },
+  "52248289117": {
+    "hash": "4985ce9e767a0c2ac95821fa8cdb6550c7488535",
+    "title": "fix(arch-riscv): Align sfence/hfence L1/L2 scope with RTL (#1587)",
+    "date": 1798442993
+  },
+  "52248289075": {
+    "hash": "4985ce9e767a0c2ac95821fa8cdb6550c7488535",
+    "title": "fix(arch-riscv): Align sfence/hfence L1/L2 scope with RTL (#1587)",
+    "date": 1798442993
+  },
+  "52235518399": {
+    "hash": "18774a7e22e28461c39e3e4db7babe6a0f1c518a",
+    "title": "feat(arch-riscv): Align two-stage G-stage L2TLB with RTL (#1586)",
+    "date": 1798437433
+  },
+  "52235518390": {
+    "hash": "18774a7e22e28461c39e3e4db7babe6a0f1c518a",
+    "title": "feat(arch-riscv): Align two-stage G-stage L2TLB with RTL (#1586)",
+    "date": 1798437433
+  },
+  "52235518272": {
+    "hash": "18774a7e22e28461c39e3e4db7babe6a0f1c518a",
+    "title": "feat(arch-riscv): Align two-stage G-stage L2TLB with RTL (#1586)",
+    "date": 1798437433
+  },
+  "52235518255": {
+    "hash": "18774a7e22e28461c39e3e4db7babe6a0f1c518a",
+    "title": "feat(arch-riscv): Align two-stage G-stage L2TLB with RTL (#1586)",
+    "date": 1798437433
+  },
+  "52204458323": {
+    "hash": "42f644747a571bc7d4cd03e2cd22695ef20a01ad",
+    "title": "fix(arch-riscv): Fix L2TLB used, ptwMemCycle, and L1 stats (#1585)",
+    "date": 1798422312
+  },
+  "52204458249": {
+    "hash": "42f644747a571bc7d4cd03e2cd22695ef20a01ad",
+    "title": "fix(arch-riscv): Fix L2TLB used, ptwMemCycle, and L1 stats (#1585)",
+    "date": 1798422312
+  },
   "52204458207": {
     "hash": "42f644747a571bc7d4cd03e2cd22695ef20a01ad",
     "title": "fix(arch-riscv): Fix L2TLB used, ptwMemCycle, and L1 stats (#1585)",
