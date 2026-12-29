@@ -1,4 +1,29 @@
 {
+  "52476579851": {
+    "hash": "32c5de5b56bada49c82642ffe99847fbbcf8aebd",
+    "title": "refactor(bpu): add perf counters for direction and target attribution (#7148)",
+    "date": 1798530793
+  },
+  "52465736354": {
+    "hash": "58266cbd75ad1287145a816de571d09cfafc95ae",
+    "title": "fix(Ftq): fix commit related performance counters (#6908)",
+    "date": 1798526187
+  },
+  "52442722036": {
+    "hash": "a0521b439f21dadf90f042a0a5cfe53d1f6d617e",
+    "title": "feat(ptage): add pTAGE predictor (#7279)",
+    "date": 1798515600
+  },
+  "52442640867": {
+    "hash": "f5adaa7f7c97b8f767bb5f8c12095ac8827787dc",
+    "title": "submodule: bump difftest (GRHSIM LightSSS support) (#7481)",
+    "date": 1798515561
+  },
+  "52329339686": {
+    "hash": "25153ef7cf40b346292b4be9d2916f034fa33206",
+    "title": "feat(ext): support precise memory exceptions for core extension plugins (#7482)",
+    "date": 1798472767
+  },
   "52257391327": {
     "hash": "b16357d26a84653693ac83de5ba4e061e71f192e",
     "title": "fix(StoreQueue): don't drain the sbuffer after cbo.zero (#7399)",

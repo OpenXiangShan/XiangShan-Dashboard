@@ -1,4 +1,34 @@
 {
+  "52482907332": {
+    "hash": "e8d812d357d92f1f660f7146e5ac6fc2579de282",
+    "title": "Prefetch: Stream depth (#1664)",
+    "date": 1798533321
+  },
+  "52477081181": {
+    "hash": "6a35da55948ad52a8c6e7a53b469268543be6df6",
+    "title": "feat(arch-riscv): Align PTW coalescing, prefetch, and HPTW (#1588)",
+    "date": 1798531005
+  },
+  "52470987430": {
+    "hash": "fdd3e3261ab2a1aebbf1915b7833517fcf424f28",
+    "title": "fix(cpu-o3): Keep trace metadata across pending squashes (#1635)",
+    "date": 1798528442
+  },
+  "52470622297": {
+    "hash": "ecfad558211256d04bacefdf3be972234e12f515",
+    "title": "fix(arch-riscv): Use FRM for RVV floating-point reductions (#1637)",
+    "date": 1798528291
+  },
+  "52470507659": {
+    "hash": "cda01f455b53533f7de7cc86f32fac7f64caa818",
+    "title": "fix(arch-riscv): Preserve overlapping integer reduction sources (#1638)",
+    "date": 1798528242
+  },
+  "52464878266": {
+    "hash": "9d01f4757d95f7a1b4e863363e3fcd8eea7dcc29",
+    "title": "Gem5 sim speedups (#1666)",
+    "date": 1798525819
+  },
   "52301296240": {
     "hash": "ab6337cd487ecc472491095180f217c7b4546bee",
     "title": "cpu-o3: Add EgDiff value-width matching (#1665)",
