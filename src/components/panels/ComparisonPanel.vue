@@ -501,6 +501,14 @@ async function exportPng(): Promise<string> {
   clone.style.borderRadius = "var(--radius-card)";
   clone.style.overflow = "hidden";
 
+  // html-to-image snapshots inline-block dimensions as pixels.
+  // Inline title text can reflow with the fonts used to render the SVG.
+  clone
+    .querySelectorAll<HTMLElement>(".comparison-title .title-part")
+    .forEach((part) => {
+      part.style.display = "inline";
+    });
+
   clone.querySelectorAll<HTMLElement>(".comparison-layout").forEach((node) => {
     node.style.height = "auto";
     node.style.minHeight = "0";
