@@ -1,4 +1,19 @@
 {
+  "52709837918": {
+    "hash": "85aafb72f1139a4f89af637cfdee767e656c0971",
+    "title": "fix(ci): Score verified SPEC slices after failures (#1676)",
+    "date": 1798618462
+  },
+  "52706080942": {
+    "hash": "08dcd2963963551b0c3f8a6c7d965b860319aaec",
+    "title": "feat(configs): Use idealkmhv3 prefetchers with XSStream on KMHv5 forward (#1675)",
+    "date": 1798616913
+  },
+  "52693552414": {
+    "hash": "925593da3b1f5b227ecfd0a2ca9455d59b492806",
+    "title": "feat(mem-cache): Model the KMHv3 OpenLLC timing pipeline (#1650)",
+    "date": 1798611511
+  },
   "52482907332": {
     "hash": "e8d812d357d92f1f660f7146e5ac6fc2579de282",
     "title": "Prefetch: Stream depth (#1664)",

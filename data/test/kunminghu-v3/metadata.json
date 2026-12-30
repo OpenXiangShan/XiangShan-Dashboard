@@ -1,4 +1,9 @@
 {
+  "52671762794": {
+    "hash": "40cb85a47063e68c06de0535fda9a665e5cec9e9",
+    "title": "ci: fix share path (#7527)",
+    "date": 1798601539
+  },
   "52476579851": {
     "hash": "32c5de5b56bada49c82642ffe99847fbbcf8aebd",
     "title": "refactor(bpu): add perf counters for direction and target attribution (#7148)",
