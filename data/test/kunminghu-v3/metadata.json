@@ -1,4 +1,14 @@
 {
+  "52771959730": {
+    "hash": "dc58ccbade46646b064515f3c9f204545c5c1d6f",
+    "title": "submodule(difftest): bump for pgo bind-core (#7560)",
+    "date": 1798641524
+  },
+  "52694428433": {
+    "hash": "4bcc1c7d897002605dfbb82542d922da553cea7f",
+    "title": "bump(tracertl): add grhsim support",
+    "date": 1798611896
+  },
   "52671762794": {
     "hash": "40cb85a47063e68c06de0535fda9a665e5cec9e9",
     "title": "ci: fix share path (#7527)",
