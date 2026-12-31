@@ -30,6 +30,12 @@
       <div class="header-links">
         <span class="badge">内部部署</span>
         <a
+          href="/xiangshan-performance-dashboard/reports/features/?q=perf-explore#catalog"
+          target="_blank"
+          rel="noopener"
+          >Feature 探索 ↗</a
+        >
+        <a
           href="/xiangshan-performance-dashboard/reports/20261103/"
           target="_blank"
           rel="noopener"
