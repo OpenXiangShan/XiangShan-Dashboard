@@ -1,4 +1,9 @@
 {
+  "52782329637": {
+    "hash": "dc58ccbade46646b064515f3c9f204545c5c1d6f",
+    "title": "submodule(difftest): bump for pgo bind-core (#7560)",
+    "date": 1798641524
+  },
   "52327587531": {
     "hash": "b16357d26a84653693ac83de5ba4e061e71f192e",
     "title": "fix(StoreQueue): don't drain the sbuffer after cbo.zero (#7399)",

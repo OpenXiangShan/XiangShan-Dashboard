@@ -1,4 +1,9 @@
 {
+  "52901833401": {
+    "hash": "7eaad7f09925ca53a62d2c71151f21df018fbe71",
+    "title": "feat(ext): support CSR access for core extension plugins (#7518)",
+    "date": 1798691464
+  },
   "52771959730": {
     "hash": "dc58ccbade46646b064515f3c9f204545c5c1d6f",
     "title": "submodule(difftest): bump for pgo bind-core (#7560)",
