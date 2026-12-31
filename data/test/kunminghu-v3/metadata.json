@@ -1,4 +1,9 @@
 {
+  "52921197410": {
+    "hash": "2a7e923fac5f3fa16f811eee60b75f31a841f2ec",
+    "title": "refactor(mmu): make sector slot selection explicit",
+    "date": 1798700967
+  },
   "52901833401": {
     "hash": "7eaad7f09925ca53a62d2c71151f21df018fbe71",
     "title": "feat(ext): support CSR access for core extension plugins (#7518)",
