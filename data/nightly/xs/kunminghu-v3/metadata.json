@@ -1,4 +1,9 @@
 {
+  "52991871733": {
+    "hash": "2a7e923fac5f3fa16f811eee60b75f31a841f2ec",
+    "title": "refactor(mmu): make sector slot selection explicit",
+    "date": 1798700967
+  },
   "52782329637": {
     "hash": "dc58ccbade46646b064515f3c9f204545c5c1d6f",
     "title": "submodule(difftest): bump for pgo bind-core (#7560)",

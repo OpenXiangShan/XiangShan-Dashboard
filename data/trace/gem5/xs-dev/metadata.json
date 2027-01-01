@@ -1,4 +1,9 @@
 {
+  "53034313975": {
+    "hash": "fc8bae3018930a389a2fb3d6f4d7041a3e7fdcd8",
+    "title": "fix(arch-riscv): Disassemble RVV macro operands from the encoding (#1629)[skip ci]",
+    "date": 1798702916
+  },
   "52896828676": {
     "hash": "feb68488770c36c2e3ac6892b22183bb49c60868",
     "title": "cpu-o3: Align C_MA and C_FF early wakeups with RTL (#1343)",
