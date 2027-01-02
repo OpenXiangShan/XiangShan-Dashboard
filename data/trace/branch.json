@@ -1,0 +1,6 @@
+{
+  "default": "gem5/xs-dev",
+  "branches": [
+    "gem5/xs-dev"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "default": "default/google-0.3c",
+  "subsets": [
+    "default/google-0.3c",
+    "default/cbp-0.3c",
+    "default/google",
+    "default/cbp"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "500.perlbench_r": {
+    "score": 2.265
+  },
+  "502.gcc_r": {
+    "score": 3.064
+  },
+  "505.mcf_r": {
+    "score": 2.622
+  },
+  "520.omnetpp_r": {
+    "score": 2.03
+  },
+  "523.xalancbmk_r": {
+    "score": 2.244
+  },
+  "525.x264_r": {
+    "score": 2.386
+  },
+  "531.deepsjeng_r": {
+    "score": 2.014
+  },
+  "541.leela_r": {
+    "score": 1.682
+  },
+  "548.exchange2_r": {
+    "score": 6.659
+  },
+  "557.xz_r": {
+    "score": 1.276
+  },
+  "503.bwaves_r": {
+    "score": 20.665
+  },
+  "507.cactuBSSN_r": {
+    "score": 3.237
+  },
+  "508.namd_r": {
+    "score": 2.48
+  },
+  "510.parest_r": {
+    "score": 2.845
+  },
+  "511.povray_r": {
+    "score": 3.244
+  },
+  "519.lbm_r": {
+    "score": 2.95
+  },
+  "521.wrf_r": {
+    "score": 2.642
+  },
+  "526.blender_r": {
+    "score": 2.559
+  },
+  "527.cam4_r": {
+    "score": 2.94
+  },
+  "538.imagick_r": {
+    "score": 3.266
+  },
+  "544.nab_r": {
+    "score": 2.854
+  },
+  "549.fotonik3d_r": {
+    "score": 6.068
+  },
+  "554.roms_r": {
+    "score": 2.664
+  }
+}

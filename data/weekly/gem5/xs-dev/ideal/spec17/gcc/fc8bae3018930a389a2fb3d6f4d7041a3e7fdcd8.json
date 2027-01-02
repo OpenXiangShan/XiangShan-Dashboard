@@ -1,0 +1,71 @@
+{
+  "perlbench": {
+    "score": 2.467
+  },
+  "gcc": {
+    "score": 3.637
+  },
+  "mcf": {
+    "score": 2.74
+  },
+  "omnetpp": {
+    "score": 2.298
+  },
+  "xalancbmk": {
+    "score": 2.885
+  },
+  "x264": {
+    "score": 2.504
+  },
+  "deepsjeng": {
+    "score": 2.293
+  },
+  "leela": {
+    "score": 1.972
+  },
+  "exchange2": {
+    "score": 7.916
+  },
+  "xz": {
+    "score": 1.364
+  },
+  "bwaves": {
+    "score": 22.137
+  },
+  "cactuBSSN": {
+    "score": 3.127
+  },
+  "namd": {
+    "score": 2.731
+  },
+  "parest": {
+    "score": 3.04
+  },
+  "povray": {
+    "score": 3.497
+  },
+  "lbm": {
+    "score": 3.189
+  },
+  "wrf": {
+    "score": 2.955
+  },
+  "blender": {
+    "score": 2.868
+  },
+  "cam4": {
+    "score": 3.339
+  },
+  "imagick": {
+    "score": 4.026
+  },
+  "nab": {
+    "score": 3.583
+  },
+  "fotonik3d": {
+    "score": 7.423
+  },
+  "roms": {
+    "score": 2.921
+  }
+}

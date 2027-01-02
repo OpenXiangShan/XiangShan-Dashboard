@@ -1,0 +1,58 @@
+{
+  "arizona-128": {
+    "ipc": 4.144303,
+    "commit_branch_mpki": 2.133213
+  },
+  "bravo.a-51": {
+    "ipc": 1.932858,
+    "commit_branch_mpki": 0.223156
+  },
+  "charlie-27": {
+    "ipc": 1.745735,
+    "commit_branch_mpki": 0.827944
+  },
+  "delta-14": {
+    "ipc": 2.074625,
+    "commit_branch_mpki": 0.767396
+  },
+  "merced-13": {
+    "ipc": 1.440018,
+    "commit_branch_mpki": 1.180052
+  },
+  "sierra.a.1-5": {
+    "ipc": 2.327624,
+    "commit_branch_mpki": 0.840128
+  },
+  "sierra.a.3-10": {
+    "ipc": 2.518148,
+    "commit_branch_mpki": 0.507856
+  },
+  "sierra.a.4-59": {
+    "ipc": 2.307641,
+    "commit_branch_mpki": 0.722297
+  },
+  "tahoe-30": {
+    "ipc": 1.965869,
+    "commit_branch_mpki": 1.019743
+  },
+  "tango-0": {
+    "ipc": 1.75973,
+    "commit_branch_mpki": 1.263269
+  },
+  "tango-2": {
+    "ipc": 1.571986,
+    "commit_branch_mpki": 1.255789
+  },
+  "whiskey-0": {
+    "ipc": 1.889063,
+    "commit_branch_mpki": 0.750142
+  },
+  "yankee-12": {
+    "ipc": 2.647511,
+    "commit_branch_mpki": 0.345045
+  },
+  "OVERALL": {
+    "ci_ipc": 2.222273,
+    "commit_branch_mpki": 0.881402
+  }
+}
